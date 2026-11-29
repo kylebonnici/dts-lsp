@@ -86,6 +86,8 @@ import { dtNodeHasClassHover } from './node/dtNodeHasClass';
 import { dtNodeHasStatusOkayHover } from './node/dtNodeHasStatusOkay';
 import { dtNodeHasCompatStatusOkayHover } from './node/dtNodeHasCompatStatusOkay';
 import { dtNumInstStatusOkayHover } from './node/dtNumInstStatusOkay';
+import { dtNumClassStatusOkayHover } from './node/dtNumClassStatusOkay';
+import { dtNodeHasClassStatusOkayHover } from './node/dtNodeHasClassStatusOkay';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,
@@ -103,6 +105,8 @@ async function getNodeHover(
 		dtNodeHasCompatHover,
 		dtNodeHasCompatStatusOkayHover,
 		dtNumInstStatusOkayHover,
+		dtNodeHasClassStatusOkayHover,
+		dtNumClassStatusOkayHover,
 		dtNodeHasClassHover,
 		//
 		dtAliasHover,
