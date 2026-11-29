@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.16.0] - Unreleased
+
+# Added
+
+- Hover in C/C++ files for:
+    - **Existence checks**
+        - DT_NODE_EXISTS
+        - DT_NODE_HAS_STATUS
+        - DT_NODE_HAS_STATUS_OKAY
+        - DT_HAS_COMPAT_STATUS_OKAY
+        - DT_NUM_INST_STATUS_OKAY
+        - DT_HAS_CLASS_STATUS_OKAY
+        - DT_NUM_CLASS_STATUS_OKAY
+        - DT_NODE_HAS_COMPAT
+        - DT_NODE_HAS_CLASS
+
 ## [0.15.1] - 2026-11-21
 
 # Changed
