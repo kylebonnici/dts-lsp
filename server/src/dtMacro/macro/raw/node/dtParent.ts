@@ -16,6 +16,6 @@
 
 import { Node } from '../../../../context/node';
 
-export async function dtParentRaw(node: Node | undefined) {
+export function dtParentRaw(node: Node | undefined) {
 	return node?.parent ?? undefined;
 }

@@ -1,9 +1,9 @@
 import { Node } from '../../../../context/node';
 
-export async function dtNodeHasStatusRaw(
+export function dtNodeHasStatusRaw(
 	node: Node | undefined,
 	status: string,
-): Promise<boolean | undefined> {
+): boolean | undefined {
 	if (!node) return;
 	const compatProp = node.properties.find((p) => p.name === 'status');
 	if (!compatProp) {

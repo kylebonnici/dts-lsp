@@ -16,6 +16,6 @@
 
 import { Node } from '../../../../context/node';
 
-export async function dtNodeLabelStringArrayRaw(node: Node | undefined) {
+export function dtNodeLabelStringArrayRaw(node: Node | undefined) {
 	return node?.labels.map((l) => l.label);
 }

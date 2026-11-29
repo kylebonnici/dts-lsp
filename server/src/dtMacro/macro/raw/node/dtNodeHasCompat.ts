@@ -1,9 +1,9 @@
 import { Node } from '../../../../context/node';
 
-export async function dtNodeHasCompatRaw(
+export function dtNodeHasCompatRaw(
 	node: Node | undefined,
 	compat: string,
-): Promise<boolean | undefined> {
+): boolean | undefined {
 	if (!node) return;
 	const compatProp = node.properties.find((p) => p.name === 'compatible');
 	if (!compatProp) {
