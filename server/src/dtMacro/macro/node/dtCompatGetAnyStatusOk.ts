@@ -15,7 +15,7 @@
  */
 
 import { ResolveMacroRequest } from '../../helpers';
-import { dtCompatGetAnyStatusOkRaw } from '../raw/node/dtCompatGetAnyStatusOk';
+import { dtCompatGetAnyStatusRaw } from '../raw/node/dtCompatGetAnyStatusOk';
 
 export async function dtCompatGetAnyStatusOk({
 	macro,
@@ -27,7 +27,7 @@ export async function dtCompatGetAnyStatusOk({
 	)
 		return;
 
-	return dtCompatGetAnyStatusOkRaw(macro.args[0].macro, context);
+	return dtCompatGetAnyStatusRaw(macro.args[0].macro, context, 'okay');
 }
 
 export async function dtCompatGetAnyStatusOkNode(

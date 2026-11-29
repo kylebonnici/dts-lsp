@@ -18,27 +18,42 @@ import { Node } from '../../../../context/node';
 import { ContextAware } from '../../../../runtimeEvaluator';
 import { toCIdentifier } from '../../../helpers';
 
-const get = (node: Node, compat: string): Node[] => {
+const get = (node: Node, compat: string, status: string): Node[] => {
 	return node.nodes
-		.filter((n) => !n.disabled && n.nodeType)
-		.flatMap((n) =>
-			[n.nodeType!.compatible, ...Array.from(n.nodeType!.extends)]
+		.filter((n) =>
+			status === 'okay'
+				? !n.disabled
+				: toCIdentifier(
+						n.properties
+							.find((p) => p.name === 'status')
+							?.ast.quickValues?.at(0)
+							?.toString() ?? '',
+					) === status,
+		)
+		.flatMap((n) => {
+			const nType = n.nodeType;
+			if (!nType) {
+				return [];
+			}
+
+			return [nType.compatible, ...Array.from(nType.extends)]
 				.filter((v) => !!v)
 				.map((c) => toCIdentifier(c!))
 				.includes(compat)
-				? [n, ...get(n, compat)]
-				: get(n, compat),
-		);
+				? [n, ...get(n, compat, status)]
+				: get(n, compat, status);
+		});
 };
 
-export async function dtCompatGetAnyStatusOkRaw(
+export async function dtCompatGetAnyStatusRaw(
 	compat: string,
 	context: ContextAware,
+	status = 'okay',
 ): Promise<Node[] | undefined> {
 	const runtime = await context?.getRuntime();
 
 	if (runtime) {
-		const nodes = get(runtime.rootNode, compat);
+		const nodes = get(runtime.rootNode, compat, status);
 		return nodes;
 	}
 }
