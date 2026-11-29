@@ -82,6 +82,7 @@ import { dtNodeExistsHover } from './node/dtNodeExists';
 import { dtHasChosenHover } from './chosen/dtHasChosen';
 import { dtNodeHasCompatHover } from './node/dtNodeHasCompat';
 import { dtNodeHasStatusHover } from './node/dtNodeHasStatus';
+import { dtNodeHasClassHover } from './node/dtNodeHasClass';
 import { dtNodeHasStatusOkayHover } from './node/dtNodeHasStatusOkay';
 
 async function getNodeHover(
@@ -98,6 +99,7 @@ async function getNodeHover(
 		dtNodeHasStatusHover,
 		dtNodeHasStatusOkayHover,
 		dtNodeHasCompatHover,
+		dtNodeHasClassHover,
 		//
 		dtAliasHover,
 		dtChildHover,
