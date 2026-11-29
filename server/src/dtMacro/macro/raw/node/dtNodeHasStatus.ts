@@ -10,5 +10,9 @@ export function dtNodeHasStatusRaw(
 		return false;
 	}
 
+	if (status === 'okay') {
+		return !node.disabled;
+	}
+
 	return compatProp.ast.quickValues?.at(0) === status;
 }
