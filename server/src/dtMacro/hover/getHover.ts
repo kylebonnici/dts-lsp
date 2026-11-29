@@ -78,6 +78,7 @@ import { dtStringUpperTokenOrHover } from './property/dtStringUpperTokenOr';
 import { dtBusHover } from './bus/dtBus';
 import { dtOnBusHover } from './bus/dtOnBus';
 import { dtChosenHover } from './chosen/dtChosen';
+import { dtNodeExistsHover } from './node/dtNodeExists';
 import { dtHasChosenHover } from './chosen/dtHasChosen';
 
 async function getNodeHover(
@@ -89,6 +90,8 @@ async function getNodeHover(
 		//
 		dtChosenHover,
 		dtHasChosenHover,
+		//
+		dtNodeExistsHover,
 		//
 		dtAliasHover,
 		dtChildHover,
