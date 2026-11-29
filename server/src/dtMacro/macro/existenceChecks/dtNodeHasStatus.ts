@@ -1,6 +1,6 @@
 import { ResolveMacroRequest } from '../../helpers';
 import { Node } from '../../../context/node';
-import { dtNodeHasStatusRaw } from '../raw/node/dtNodeHasStatus';
+import { dtNodeHasStatusRaw } from '../raw/existenceChecks/dtNodeHasStatus';
 
 export async function dtNodeHasStatus(
 	{ macro, context, document, position }: ResolveMacroRequest,

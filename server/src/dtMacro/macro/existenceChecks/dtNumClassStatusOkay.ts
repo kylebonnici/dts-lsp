@@ -1,5 +1,5 @@
 import { ResolveMacroRequest } from '../../helpers';
-import { dtClassGetAnyStatusRaw } from '../raw/node/dtClassGetAnyStatus';
+import { dtClassGetAnyStatusRaw } from '../raw/existenceChecks/dtClassGetAnyStatus';
 
 export async function dtNumClassStatusOkay({
 	macro,

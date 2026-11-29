@@ -1,16 +1,17 @@
 import { Hover, MarkupKind } from 'vscode-languageserver-types';
 import { ResolveMacroRequest } from '../../helpers';
-import { dtNumClassStatusOkay } from '../../macro/node/dtNumClassStatusOkay';
+import { dtMacroToNode } from '../../macro/dtMacroToNode';
+import { dtNodeHasClass } from '../../macro/existenceChecks/dtNodeHasClass';
 
-export async function dtNumClassStatusOkayHover(
+export async function dtNodeHasClassHover(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<Hover | undefined> {
-	const result = await dtNumClassStatusOkay(resolveMacroRequest);
+	const result = await dtNodeHasClass(resolveMacroRequest, dtMacroToNode);
 	if (result === undefined) return;
 	return {
 		contents: {
 			kind: MarkupKind.Markdown,
-			value: result.toString(),
+			value: result ? '1' : '0',
 		},
 	};
 }

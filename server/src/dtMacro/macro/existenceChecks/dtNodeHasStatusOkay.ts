@@ -1,12 +1,12 @@
 import { ResolveMacroRequest } from '../../helpers';
 import { Node } from '../../../context/node';
-import { dtNodeHasCompatRaw } from '../raw/node/dtNodeHasCompat';
+import { dtNodeHasStatusRaw } from '../raw/existenceChecks/dtNodeHasStatus';
 
-export async function dtNodeHasCompat(
+export async function dtNodeHasStatusOkay(
 	{ macro, context, document, position }: ResolveMacroRequest,
 	dtMacroToNode: (req: ResolveMacroRequest) => Promise<Node | undefined>,
 ): Promise<boolean | undefined> {
-	if (macro.macro !== 'DT_NODE_HAS_COMPAT' || macro.args?.length !== 2) {
+	if (macro.macro !== 'DT_NODE_HAS_STATUS_OKAY' || macro.args?.length !== 1) {
 		return;
 	}
 	const node = await dtMacroToNode({
@@ -15,6 +15,5 @@ export async function dtNodeHasCompat(
 		context,
 		position,
 	});
-	const compat = macro.args[1].macro;
-	return dtNodeHasCompatRaw(node, compat);
+	return dtNodeHasStatusRaw(node, 'okay');
 }

@@ -78,16 +78,16 @@ import { dtStringUpperTokenOrHover } from './property/dtStringUpperTokenOr';
 import { dtBusHover } from './bus/dtBus';
 import { dtOnBusHover } from './bus/dtOnBus';
 import { dtChosenHover } from './chosen/dtChosen';
-import { dtNodeExistsHover } from './node/dtNodeExists';
+import { dtNodeExistsHover } from './existenceChecks/dtNodeExists';
 import { dtHasChosenHover } from './chosen/dtHasChosen';
-import { dtNodeHasCompatHover } from './node/dtNodeHasCompat';
-import { dtNodeHasStatusHover } from './node/dtNodeHasStatus';
-import { dtNodeHasClassHover } from './node/dtNodeHasClass';
-import { dtNodeHasStatusOkayHover } from './node/dtNodeHasStatusOkay';
-import { dtNumInstStatusOkayHover } from './node/dtNumInstStatusOkay';
-import { dtNumClassStatusOkayHover } from './node/dtNumClassStatusOkay';
-import { dtHasCompatStatusOkayHover } from './node/dtHasCompatStatusOkay';
-import { dtHasClassStatusOkayHover } from './node/dtHasClassStatusOkay';
+import { dtNodeHasCompatHover } from './existenceChecks/dtNodeHasCompat';
+import { dtNodeHasStatusHover } from './existenceChecks/dtNodeHasStatus';
+import { dtNodeHasClassHover } from './existenceChecks/dtNodeHasClass';
+import { dtNodeHasStatusOkayHover } from './existenceChecks/dtNodeHasStatusOkay';
+import { dtNumInstStatusOkayHover } from './existenceChecks/dtNumInstStatusOkay';
+import { dtNumClassStatusOkayHover } from './existenceChecks/dtNumClassStatusOkay';
+import { dtHasCompatStatusOkayHover } from './existenceChecks/dtHasCompatStatusOkay';
+import { dtHasClassStatusOkayHover } from './existenceChecks/dtHasClassStatusOkay';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,

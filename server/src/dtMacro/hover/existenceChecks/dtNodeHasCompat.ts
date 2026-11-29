@@ -1,15 +1,12 @@
 import { Hover, MarkupKind } from 'vscode-languageserver-types';
 import { ResolveMacroRequest } from '../../helpers';
+import { dtNodeHasCompat } from '../../macro/existenceChecks/dtNodeHasCompat';
 import { dtMacroToNode } from '../../macro/dtMacroToNode';
-import { dtNodeHasStatusOkay } from '../../macro/node/dtNodeHasStatusOkay';
 
-export async function dtNodeHasStatusOkayHover(
+export async function dtNodeHasCompatHover(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<Hover | undefined> {
-	const result = await dtNodeHasStatusOkay(
-		resolveMacroRequest,
-		dtMacroToNode,
-	);
+	const result = await dtNodeHasCompat(resolveMacroRequest, dtMacroToNode);
 	if (result === undefined) return;
 	return {
 		contents: {

@@ -1,7 +1,7 @@
 import { ResolveMacroRequest } from '../../helpers';
 import { Node } from '../../../context/node';
-import { dtNodeHasCompatRaw } from '../raw/node/dtNodeHasCompat';
-import { dtNodeHasStatusRaw } from '../raw/node/dtNodeHasStatus';
+import { dtNodeHasCompatRaw } from '../raw/existenceChecks/dtNodeHasCompat';
+import { dtNodeHasStatusRaw } from '../raw/existenceChecks/dtNodeHasStatus';
 
 export async function dtNodeHasCompatStatusOkay(
 	{ macro, context, document, position }: ResolveMacroRequest,
