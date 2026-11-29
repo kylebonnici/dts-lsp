@@ -80,6 +80,7 @@ import { dtOnBusHover } from './bus/dtOnBus';
 import { dtChosenHover } from './chosen/dtChosen';
 import { dtNodeExistsHover } from './node/dtNodeExists';
 import { dtHasChosenHover } from './chosen/dtHasChosen';
+import { dtNodeHasCompatHover } from './node/dtNodeHasCompat';
 import { dtNodeHasStatusHover } from './node/dtNodeHasStatus';
 import { dtNodeHasStatusOkayHover } from './node/dtNodeHasStatusOkay';
 
@@ -96,6 +97,7 @@ async function getNodeHover(
 		dtNodeExistsHover,
 		dtNodeHasStatusHover,
 		dtNodeHasStatusOkayHover,
+		dtNodeHasCompatHover,
 		//
 		dtAliasHover,
 		dtChildHover,
