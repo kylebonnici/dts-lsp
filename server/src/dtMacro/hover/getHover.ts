@@ -80,6 +80,7 @@ import { dtOnBusHover } from './bus/dtOnBus';
 import { dtChosenHover } from './chosen/dtChosen';
 import { dtNodeExistsHover } from './node/dtNodeExists';
 import { dtHasChosenHover } from './chosen/dtHasChosen';
+import { dtNodeHasStatusHover } from './node/dtNodeHasStatus';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,
@@ -92,6 +93,7 @@ async function getNodeHover(
 		dtHasChosenHover,
 		//
 		dtNodeExistsHover,
+		dtNodeHasStatusHover,
 		//
 		dtAliasHover,
 		dtChildHover,
