@@ -69,6 +69,7 @@ import {
 	pathToFileURI,
 	resolveContextFiles,
 	isDtsFile,
+	isCFile,
 } from './helpers';
 import { ContextAware } from './runtimeEvaluator';
 import { getCompletions } from './getCompletions';
@@ -1425,7 +1426,11 @@ connection.onCompletion(
 		const fsPath = fileURIToFsPath(textDocumentPosition.textDocument.uri);
 
 		if (
-			(fsPath.endsWith('.c') || fsPath.endsWith('.cpp')) &&
+			isCFile(
+				fsPath,
+				documents.get(textDocumentPosition.textDocument.uri)
+					?.languageId,
+			) &&
 			activeContext &&
 			activeContext.bindingLoader?.type === 'Zephyr'
 		) {
@@ -1584,7 +1589,7 @@ connection.onDefinition(async (event) => {
 	const fsPath = fileURIToFsPath(event.textDocument.uri);
 
 	if (
-		(fsPath.endsWith('.c') || fsPath.endsWith('.cpp')) &&
+		isCFile(fsPath, documents.get(event.textDocument.uri)?.languageId) &&
 		activeContext &&
 		activeContext.bindingLoader?.type === 'Zephyr'
 	) {
@@ -1619,7 +1624,7 @@ connection.onDeclaration(async (event) => {
 	const fsPath = fileURIToFsPath(event.textDocument.uri);
 
 	if (
-		(fsPath.endsWith('.c') || fsPath.endsWith('.cpp')) &&
+		isCFile(fsPath, documents.get(event.textDocument.uri)?.languageId) &&
 		activeContext &&
 		activeContext.bindingLoader?.type === 'Zephyr'
 	) {
@@ -1724,7 +1729,7 @@ connection.onHover(async (event) => {
 	const filePath = fileURIToFsPath(event.textDocument.uri);
 
 	if (
-		(filePath.endsWith('.c') || filePath.endsWith('.cpp')) &&
+		isCFile(filePath, documents.get(event.textDocument.uri)?.languageId) &&
 		activeContext &&
 		activeContext.bindingLoader?.type === 'Zephyr'
 	) {
