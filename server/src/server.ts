@@ -1607,7 +1607,7 @@ connection.onDefinition(async (event) => {
 		(await context?.getDocumentLinks(fsPath, event.position))
 			?.filter((docLink) => docLink.target)
 			.map((docLink) =>
-				Location.create(docLink.target!, docLink.range),
+				Location.create(docLink.target!, Range.create(0, 0, 0, 0)),
 			) ?? [];
 
 	if (documentLinkDefinition.length) return documentLinkDefinition;
