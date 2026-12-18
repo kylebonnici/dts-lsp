@@ -1,3 +1,4 @@
+import { toCIdentifier } from 'src/dtMacro/helpers';
 import { Node } from '../../../../context/node';
 
 export function dtNodeHasCompatRaw(
@@ -10,5 +11,7 @@ export function dtNodeHasCompatRaw(
 		return false;
 	}
 
-	return compatProp.ast.quickValues?.some((v) => v === compat);
+	return compatProp.ast.quickValues?.some(
+		(v) => typeof v === 'string' && toCIdentifier(v) === compat,
+	);
 }
