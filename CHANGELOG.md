@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
         - DT_NODE_HAS_COMPAT
         - DT_NODE_HAS_CLASS
         - DT_BINDING_COMPAT_TOKEN
+        - DT_BINDING_COMPAT_UPPER_TOKEN
 
 ## [0.15.1] - 2026-11-21
 
