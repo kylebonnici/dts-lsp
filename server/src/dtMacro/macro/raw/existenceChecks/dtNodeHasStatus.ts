@@ -5,14 +5,12 @@ export function dtNodeHasStatusRaw(
 	status: string,
 ): boolean | undefined {
 	if (!node) return;
-	const compatProp = node.properties.find((p) => p.name === 'status');
-	if (!compatProp) {
-		return false;
-	}
 
 	if (status === 'okay') {
 		return !node.disabled;
 	}
 
-	return compatProp.ast.quickValues?.at(0) === status;
+	const compatProp = node.properties.find((p) => p.name === 'status');
+
+	return compatProp?.ast.quickValues?.at(0) === status;
 }
