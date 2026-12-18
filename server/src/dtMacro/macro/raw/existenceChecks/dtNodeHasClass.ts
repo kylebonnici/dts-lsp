@@ -1,3 +1,4 @@
+import { toCIdentifier } from 'src/dtMacro/helpers';
 import { Node } from '../../../../context/node';
 
 export function dtNodeHasClassRaw(
@@ -6,5 +7,5 @@ export function dtNodeHasClassRaw(
 ): boolean | undefined {
 	if (!node) return;
 
-	return !!node.nodeType?.class?.includes(className);
+	return !!node.nodeType?.class?.map(toCIdentifier).includes(className);
 }
