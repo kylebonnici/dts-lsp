@@ -95,6 +95,7 @@ import { dtNodeHasCompatStatusHover } from './existenceChecks/dtNodeHasCompatSta
 import { dtNodeHasPropHover } from './existenceChecks/dtNodeHasProp';
 import { dtPhaHasCellByIndexHover } from './existenceChecks/dtPhaHasCellByIndex';
 import { dtPhaHasCellHover } from './existenceChecks/dtPhaHasCell';
+import { dtPhaNumCellByIndexHover } from './existenceChecks/dtPhaNumCellByIndex';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,
@@ -122,6 +123,7 @@ async function getNodeHover(
 		dtNodeHasPropHover,
 		dtPhaHasCellByIndexHover,
 		dtPhaHasCellHover,
+		dtPhaNumCellByIndexHover,
 		//
 		dtAliasHover,
 		dtChildHover,
