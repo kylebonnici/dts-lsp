@@ -16,7 +16,7 @@
 
 import { Node } from '../../../context/node';
 import { ResolveMacroRequest } from '../../helpers';
-import { dtPhandelByNameRaw } from '../raw/properties/dtPhandleByName';
+import { dtPhandleByNameRaw } from '../raw/properties/dtPhandleByName';
 
 export async function dtPhandleByName(
 	{ document, macro, context, position }: ResolveMacroRequest,
@@ -36,5 +36,5 @@ export async function dtPhandleByName(
 		position,
 	});
 
-	return await dtPhandelByNameRaw(node, args[1].macro, args[2].macro);
+	return await dtPhandleByNameRaw(node, args[1].macro, args[2].macro);
 }
