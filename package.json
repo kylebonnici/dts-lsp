@@ -125,13 +125,19 @@
 			{
 				"id": "c",
 				"extensions": [
-					".c"
+					".c",
+					".h"
 				]
 			},
 			{
 				"id": "cpp",
 				"extensions": [
-					".cpp"
+					".cpp",
+					".cc",
+					".cxx",
+					".hpp",
+					".hh",
+					".hxx"
 				]
 			}
 		],

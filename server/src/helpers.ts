@@ -1909,6 +1909,17 @@ export const isDtsFile = (path: string) =>
 		path.endsWith(ext),
 	);
 
+/**
+ * Whether a document is C or C++ source, including headers. The language id
+ * reported by the client takes precedence over the file extension.
+ */
+export const isCFile = (path: string, languageId?: string) =>
+	languageId === 'c' ||
+	languageId === 'cpp' ||
+	['.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx'].some((ext) =>
+		path.endsWith(ext),
+	);
+
 export const stringLevelToDiagnosticSeverity = (
 	level: 'info' | 'error' | 'warn',
 ): DiagnosticSeverity => {

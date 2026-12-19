@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # Added
 
+- Zephyr DT macro API resolution in: [Contribution by [pdgendt](https://github.com/pdgendt)]
+    - .cc
+    - .cxx
+    - .h
+    - .hpp
+    - .hh
+    - .hxx
 - Hover in C/C++ files for:
     - **Existence checks**
         - DT_NODE_EXISTS
