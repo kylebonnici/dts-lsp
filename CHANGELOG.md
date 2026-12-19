@@ -51,6 +51,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - CVE-2026-110180
     - CVE-2026-110725
 
+# Fixed
+
+- Fixed `Go to Definition` for include directives to use the correct target file range,
+  preventing incorrect navigation and out-of-range cursor errors. [Fixed by [BenJurewicz](https://github.com/BenJurewicz)]
+
 ## [0.15.1] - 2026-11-21
 
 # Changed
