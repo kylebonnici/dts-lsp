@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
         - DT_BINDING_COMPAT_UNQUOTED
         - DT_NODE_HAS_COMPAT_STATUS
         - DT_PHA_HAS_CELL_AT_IDX
+        - DT_PHA_HAS_CELL
 
 ## [0.15.1] - 2026-11-21
 

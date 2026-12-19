@@ -27,7 +27,7 @@ export async function dtPhaHasCellByIndexHover(
 		dtMacroToNode,
 	);
 
-	return enumIdx
+	return enumIdx !== undefined
 		? {
 				contents: {
 					kind: MarkupKind.Markdown,
