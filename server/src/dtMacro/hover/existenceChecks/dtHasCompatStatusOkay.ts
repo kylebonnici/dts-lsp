@@ -26,7 +26,7 @@ export async function dtHasCompatStatusOkayHover(
 	return {
 		contents: {
 			kind: MarkupKind.Markdown,
-			value: result.toString(),
+			value: result ? '1' : '0',
 		},
 	};
 }
