@@ -22,16 +22,13 @@ import { dtPhaElemNameByIndex } from '../../macro/existenceChecks/dtPhaElemNameB
 export async function dtPhaElemNameByIndexHover(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<Hover | undefined> {
-	const enumIdx = await dtPhaElemNameByIndex(
-		resolveMacroRequest,
-		dtMacroToNode,
-	);
+	const name = await dtPhaElemNameByIndex(resolveMacroRequest, dtMacroToNode);
 
-	return enumIdx !== undefined
+	return name !== undefined
 		? {
 				contents: {
 					kind: MarkupKind.Markdown,
-					value: enumIdx ? '1' : '0',
+					value: name.toString(),
 				},
 			}
 		: undefined;

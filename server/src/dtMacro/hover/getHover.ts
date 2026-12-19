@@ -98,6 +98,7 @@ import { dtPhaHasCellHover } from './existenceChecks/dtPhaHasCell';
 import { dtPhaNumCellByIndexHover } from './existenceChecks/dtPhaNumCellByIndex';
 import { dtPhaElemNameByIndexHover } from './existenceChecks/dtPhaElemNameByIndex';
 import { dtPhaNumCellByNameHover } from './existenceChecks/dtPhaNumCellByName';
+import { dtPhaElemIndexByNameHover } from './existenceChecks/dtPhaElemIndexByName';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,
@@ -128,6 +129,7 @@ async function getNodeHover(
 		dtPhaNumCellByIndexHover,
 		dtPhaElemNameByIndexHover,
 		dtPhaNumCellByNameHover,
+		dtPhaElemIndexByNameHover,
 
 		//
 		dtAliasHover,
