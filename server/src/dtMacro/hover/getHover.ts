@@ -92,6 +92,7 @@ import { dtBindingCompatTokenHover } from './existenceChecks/dtBindingCompatToke
 import { dtBindingCompatUpperTokenHover } from './existenceChecks/dtBindingCompatUpperToken';
 import { dtBindingCompatUnquotedHover } from './existenceChecks/dtBindingCompatUnquoted';
 import { dtNodeHasCompatStatusHover } from './existenceChecks/dtNodeHasCompatStatus';
+import { dtNodeHasPropHover } from './existenceChecks/dtNodeHasProp';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,
@@ -116,6 +117,7 @@ async function getNodeHover(
 		dtBindingCompatUpperTokenHover,
 		dtBindingCompatUnquotedHover,
 		dtNodeHasCompatStatusHover,
+		dtNodeHasPropHover,
 		//
 		dtAliasHover,
 		dtChildHover,
