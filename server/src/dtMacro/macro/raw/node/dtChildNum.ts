@@ -16,6 +16,6 @@
 
 import { Node } from '../../../../context/node';
 
-export async function dtChildNumRaw(node: Node | undefined) {
+export function dtChildNumRaw(node: Node | undefined) {
 	return node?.nodes.length ?? 0;
 }

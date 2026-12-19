@@ -17,7 +17,7 @@
 import { toCIdentifier } from '../../../helpers';
 import { Node } from '../../../../context/node';
 
-export async function dtNodeFullNameRaw(
+export function dtNodeFullNameRaw(
 	node: Node | undefined,
 	type: 'Quoted' | 'Unquoted' | 'Token' | 'Upper Token',
 ) {

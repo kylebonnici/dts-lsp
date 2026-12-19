@@ -16,6 +16,6 @@
 
 import { Node } from '../../../../context/node';
 
-export async function dtNodePathRaw(node: Node | undefined) {
+export function dtNodePathRaw(node: Node | undefined) {
 	return node?.pathString;
 }

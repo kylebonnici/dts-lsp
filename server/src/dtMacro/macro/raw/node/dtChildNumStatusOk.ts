@@ -16,6 +16,6 @@
 
 import { Node } from '../../../../context/node';
 
-export async function dtChildNumStatusOkRaw(node: Node | undefined) {
+export function dtChildNumStatusOkRaw(node: Node | undefined) {
 	return node?.nodes.filter((n) => !n.disabled).length ?? 0;
 }

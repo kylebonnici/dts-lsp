@@ -4,6 +4,32 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.16.0] - Unreleased
+
+# Added
+
+- Hover in C/C++ files for:
+    - **Existence checks**
+        - DT_NODE_EXISTS
+        - DT_NODE_HAS_STATUS
+        - DT_NODE_HAS_STATUS_OKAY
+        - DT_HAS_COMPAT_STATUS_OKAY
+        - DT_NUM_INST_STATUS_OKAY
+        - DT_HAS_CLASS_STATUS_OKAY
+        - DT_NUM_CLASS_STATUS_OKAY
+        - DT_NODE_HAS_COMPAT
+        - DT_NODE_HAS_CLASS
+        - DT_BINDING_COMPAT_TOKEN
+        - DT_BINDING_COMPAT_UPPER_TOKEN
+        - DT_BINDING_COMPAT_UNQUOTED
+        - DT_NODE_HAS_COMPAT_STATUS
+        - DT_PHA_HAS_CELL_AT_IDX
+        - DT_PHA_HAS_CELL
+        - DT_PHA_NUM_CELLS_BY_IDX
+        - DT_PHA_ELEM_NAME_BY_IDX
+        - DT_PHA_NUM_CELLS_BY_NAME
+        - DT_PHA_ELEM_IDX_BY_NAME
+
 ## [0.15.1] - 2026-11-21
 
 # Changed

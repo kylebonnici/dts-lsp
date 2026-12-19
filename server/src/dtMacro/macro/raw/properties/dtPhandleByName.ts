@@ -18,7 +18,7 @@ import { NodeType } from '../../../../dtsTypes/types';
 import { Node } from '../../../../context/node';
 import { toCIdentifier } from '../../../helpers';
 
-export async function dtPhandelByNameRaw(
+export async function dtPhandleByNameRaw(
 	node: Node | undefined,
 	propertyName: string,
 	name: string,

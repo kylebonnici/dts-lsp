@@ -30,7 +30,7 @@ export async function dtPhaByIndexOrHover(
 		return generateHoverValues(resolveMacroRequest.context, enumIdx);
 	}
 
-	return enumIdx
+	return enumIdx !== undefined
 		? {
 				contents: {
 					kind: MarkupKind.Markdown,

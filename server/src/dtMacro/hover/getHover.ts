@@ -78,7 +78,27 @@ import { dtStringUpperTokenOrHover } from './property/dtStringUpperTokenOr';
 import { dtBusHover } from './bus/dtBus';
 import { dtOnBusHover } from './bus/dtOnBus';
 import { dtChosenHover } from './chosen/dtChosen';
+import { dtNodeExistsHover } from './existenceChecks/dtNodeExists';
 import { dtHasChosenHover } from './chosen/dtHasChosen';
+import { dtNodeHasCompatHover } from './existenceChecks/dtNodeHasCompat';
+import { dtNodeHasStatusHover } from './existenceChecks/dtNodeHasStatus';
+import { dtNodeHasClassHover } from './existenceChecks/dtNodeHasClass';
+import { dtNodeHasStatusOkayHover } from './existenceChecks/dtNodeHasStatusOkay';
+import { dtNumInstStatusOkayHover } from './existenceChecks/dtNumInstStatusOkay';
+import { dtNumClassStatusOkayHover } from './existenceChecks/dtNumClassStatusOkay';
+import { dtHasCompatStatusOkayHover } from './existenceChecks/dtHasCompatStatusOkay';
+import { dtHasClassStatusOkayHover } from './existenceChecks/dtHasClassStatusOkay';
+import { dtBindingCompatTokenHover } from './existenceChecks/dtBindingCompatToken';
+import { dtBindingCompatUpperTokenHover } from './existenceChecks/dtBindingCompatUpperToken';
+import { dtBindingCompatUnquotedHover } from './existenceChecks/dtBindingCompatUnquoted';
+import { dtNodeHasCompatStatusHover } from './existenceChecks/dtNodeHasCompatStatus';
+import { dtNodeHasPropHover } from './existenceChecks/dtNodeHasProp';
+import { dtPhaHasCellByIndexHover } from './existenceChecks/dtPhaHasCellByIndex';
+import { dtPhaHasCellHover } from './existenceChecks/dtPhaHasCell';
+import { dtPhaNumCellByIndexHover } from './existenceChecks/dtPhaNumCellByIndex';
+import { dtPhaElemNameByIndexHover } from './existenceChecks/dtPhaElemNameByIndex';
+import { dtPhaNumCellByNameHover } from './existenceChecks/dtPhaNumCellByName';
+import { dtPhaElemIndexByNameHover } from './existenceChecks/dtPhaElemIndexByName';
 
 async function getNodeHover(
 	resolveMacroRequest: ResolveMacroRequest,
@@ -89,6 +109,28 @@ async function getNodeHover(
 		//
 		dtChosenHover,
 		dtHasChosenHover,
+		//
+		dtNodeExistsHover,
+		dtNodeHasStatusHover,
+		dtNodeHasStatusOkayHover,
+		dtHasCompatStatusOkayHover,
+		dtNumInstStatusOkayHover,
+		dtHasClassStatusOkayHover,
+		dtNumClassStatusOkayHover,
+		dtNodeHasCompatHover,
+		dtNodeHasClassHover,
+		dtBindingCompatTokenHover,
+		dtBindingCompatUpperTokenHover,
+		dtBindingCompatUnquotedHover,
+		dtNodeHasCompatStatusHover,
+		dtNodeHasPropHover,
+		dtPhaHasCellByIndexHover,
+		dtPhaHasCellHover,
+		dtPhaNumCellByIndexHover,
+		dtPhaElemNameByIndexHover,
+		dtPhaNumCellByNameHover,
+		dtPhaElemIndexByNameHover,
+
 		//
 		dtAliasHover,
 		dtChildHover,

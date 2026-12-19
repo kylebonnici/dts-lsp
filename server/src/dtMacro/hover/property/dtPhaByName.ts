@@ -24,7 +24,7 @@ export async function dtPhaByNameHover(
 ): Promise<Hover | undefined> {
 	const enumIdx = await dtPhaByName(resolveMacroRequest, dtMacroToNode);
 
-	return enumIdx
+	return enumIdx !== undefined
 		? {
 				contents: {
 					kind: MarkupKind.Markdown,

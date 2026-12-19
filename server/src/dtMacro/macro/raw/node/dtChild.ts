@@ -17,6 +17,6 @@
 import { toCIdentifier } from '../../../../dtMacro/helpers';
 import { Node } from '../../../../context/node';
 
-export async function dtChildRaw(node: Node | undefined, childName: string) {
+export function dtChildRaw(node: Node | undefined, childName: string) {
 	return node?.nodes.find((c) => toCIdentifier(c.name) === childName);
 }
