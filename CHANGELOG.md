@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
         - DT_PHA_HAS_CELL
         - DT_PHA_NUM_CELLS_BY_IDX
         - DT_PHA_ELEM_NAME_BY_IDX
+        - DT_PHA_NUM_CELLS_BY_NAME
 
 ## [0.15.1] - 2026-11-21
 
