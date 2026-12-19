@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { toCIdentifier } from 'src/dtMacro/helpers';
 import { Node } from '../../../../context/node';
 
 export function dtNodeHasStatusRaw(
@@ -28,5 +29,8 @@ export function dtNodeHasStatusRaw(
 
 	const compatProp = node.properties.find((p) => p.name === 'status');
 
-	return compatProp?.ast.quickValues?.at(0) === status;
+	const nodeStatus = compatProp?.ast.quickValues?.at(0);
+	return (
+		typeof nodeStatus === 'string' && toCIdentifier(nodeStatus) === status
+	);
 }
