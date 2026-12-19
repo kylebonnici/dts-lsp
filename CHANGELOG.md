@@ -30,6 +30,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
         - DT_PHA_NUM_CELLS_BY_NAME
         - DT_PHA_ELEM_IDX_BY_NAME
 
+### Security
+
+- Update dependencies to address
+    - CVE-2026-137199
+    - CVE-2026-137198
+    - CVE-2026-137197
+    - CVE-2026-118764
+    - CVE-2026-140006
+    - CVE-2026-137201
+    - CVE-2026-110306
+    - CVE-2026-110095
+    - CVE-2026-110180
+    - CVE-2026-110725
+
 ## [0.15.1] - 2026-11-21
 
 # Changed
