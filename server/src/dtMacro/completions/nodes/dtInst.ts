@@ -21,7 +21,7 @@ import {
 } from 'vscode-languageserver';
 import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export function dtInstComplitions({
+export function dtInstCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): CompletionItem[] {

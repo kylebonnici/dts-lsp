@@ -21,7 +21,7 @@ import {
 } from 'vscode-languageserver';
 import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export async function dtOnBusComplitions({
+export async function dtOnBusCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {

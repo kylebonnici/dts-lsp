@@ -18,7 +18,7 @@ import { CompletionItem } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 import { genericPropertyCompletion } from './genericProp';
 
-export async function dtEnumIndexOrComplitions(
+export async function dtEnumIndexOrCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	return genericPropertyCompletion(

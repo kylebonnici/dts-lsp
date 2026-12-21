@@ -21,7 +21,7 @@ import { genericPropertyCompletion } from './genericProp';
 import { getCellNameCompletion } from './dtPha';
 import { getIndexCompletion } from './dtPhaByIndex';
 
-export async function dtPhaByIndexOrComplitions(
+export async function dtPhaByIndexOrCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = resolveMacroRequest;

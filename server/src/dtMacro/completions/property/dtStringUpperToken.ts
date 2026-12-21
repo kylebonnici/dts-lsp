@@ -19,7 +19,7 @@ import { StringValue } from '../../../ast/dtc/values/string';
 import { ResolveMacroRequest } from '../../helpers';
 import { genericPropertyCompletion } from './genericProp';
 
-export async function dtStringUpperTokenComplitions(
+export async function dtStringUpperTokenCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	return genericPropertyCompletion(

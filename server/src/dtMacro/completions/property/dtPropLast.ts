@@ -18,7 +18,7 @@ import { CompletionItem } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 import { genericPropertyCompletion } from './genericProp';
 
-export async function dtPropLastComplitions(
+export async function dtPropLastCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	return genericPropertyCompletion(

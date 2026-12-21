@@ -19,9 +19,9 @@ import { dtMacroToNode } from '../../../dtMacro/macro/dtMacroToNode';
 import { ResolveMacroRequest } from '../../helpers';
 import { dtPhandleByIndex } from '../../macro/properties/dtPhandleByIndex';
 import { genericPropertyCompletion } from './genericProp';
-import { dtPhandleByIndexComplitions } from './dtPhandleByIndex';
+import { dtPhandleByIndexCompletions } from './dtPhandleByIndex';
 
-export async function dtPropByPhaIndexOrComplitions(
+export async function dtPropByPhaIndexOrCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = resolveMacroRequest;
@@ -29,7 +29,7 @@ export async function dtPropByPhaIndexOrComplitions(
 		(macro.argIndexInParent === 1 || macro.argIndexInParent === 2) &&
 		'DT_PROP_BY_PHANDLE_IDX_OR' === macro.parent?.macro
 	) {
-		return dtPhandleByIndexComplitions({
+		return dtPhandleByIndexCompletions({
 			...resolveMacroRequest,
 			macro: {
 				...macro,

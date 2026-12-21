@@ -22,7 +22,7 @@ import {
 import { dtPathRaw } from '../../../dtMacro/macro/raw/node/dtPath';
 import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export async function dtPathComplitions({
+export async function dtPathCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {

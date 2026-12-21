@@ -23,51 +23,51 @@ import {
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { ContextAware } from '../../runtimeEvaluator';
 import { getMacroAtPosition, ResolveMacroRequest } from '../helpers';
-import { dtAliasComplitions } from './nodes/dtAlias';
-import { dtChildComplitions } from './nodes/dtChild';
-import { dtCompatGetStatusOkComplitions } from './nodes/dtCompatGetStatusOk';
-import { dtInstComplitions } from './nodes/dtInst';
-import { dtNodeLabelComplitions } from './nodes/dtNodeLabel';
-import { dtPathComplitions } from './nodes/dtPath';
-import { dtRootComplitions } from './nodes/dtRoot';
-import { dtSameNodeComplitions } from './nodes/dtSameNode';
-import { dtEnumHasValueComplitions } from './property/dtEnumHasValue';
-import { dtEnumHasValueByIndexComplitions } from './property/dtEnumHasValueByIndex';
-import { dtEnumIndexComplitions } from './property/dtEnumIndex';
-import { dtEnumIndexByIndexComplitions } from './property/dtEnumIndexByIndex';
-import { dtEnumIndexByIndexOrComplitions } from './property/dtEnumIndexByIndexOr';
-import { dtEnumIndexOrComplitions } from './property/dtEnumIndexOr';
-import { dtPhaComplitions } from './property/dtPha';
-import { dtPhaByIndexComplitions } from './property/dtPhaByIndex';
-import { dtPhaByNameComplitions } from './property/dtPhaByName';
-import { dtPhaByNameOrComplitions } from './property/dtPhaByNameOr';
-import { dtPhaOrComplitions } from './property/dtPhaOr';
-import { dtPhandleComplitions } from './property/dtPhandle';
-import { dtPhandleByIndexComplitions } from './property/dtPhandleByIndex';
-import { dtPhandleByNameComplitions } from './property/dtPhandleByName';
-import { dtPropComplitions } from './property/dtProp';
-import { dtPropByIndexComplitions } from './property/dtPropByIndex';
-import { dtPropByPhaIndexComplitions } from './property/dtPropByPhaIndex';
-import { dtPropByPhaComplitions } from './property/dtPropByPha';
-import { dtPropByPhaIndexOrComplitions } from './property/dtPropByPhaIndexOr';
-import { dtPropHasIndexComplitions } from './property/dtPropHasIndex';
-import { dtPropHasNameComplitions } from './property/dtPropHasName';
-import { dtPropLastComplitions } from './property/dtPropLast';
-import { dtPropLenComplitions } from './property/dtPropLen';
-import { dtPropLenOrComplitions } from './property/dtPropLenOr';
-import { dtPropOrComplitions } from './property/dtPropOr';
-import { dtStringTokenComplitions } from './property/dtStringToken';
-import { dtStringTokenByIndexComplitions } from './property/dtStringTokenByIndex';
-import { dtStringTokenOrComplitions } from './property/dtStringTokenOr';
-import { dtStringUnquotedComplitions } from './property/dtStringUnquoted';
-import { dtStringUnquotedByIndexComplitions } from './property/dtStringUnquotedByIndex';
-import { dtStringUnquotedOrComplitions } from './property/dtStringUnquotedOr';
-import { dtStringUpperTokenComplitions } from './property/dtStringUpperToken';
-import { dtStringUpperTokenByIndexComplitions } from './property/dtStringUpperTokenByIndex';
-import { dtStringUpperTokenOrComplitions } from './property/dtStringUpperTokenOr';
-import { dtOnBusComplitions } from './bus/dtOnBus';
-import { dtChosenComplitions } from './chosen/dtChosen';
-import { dtHasChosenComplitions } from './chosen/dtHasChosen';
+import { dtAliasCompletions } from './nodes/dtAlias';
+import { dtChildCompletions } from './nodes/dtChild';
+import { dtCompatGetStatusOkCompletions } from './nodes/dtCompatGetStatusOk';
+import { dtInstCompletions } from './nodes/dtInst';
+import { dtNodeLabelCompletions } from './nodes/dtNodeLabel';
+import { dtPathCompletions } from './nodes/dtPath';
+import { dtRootCompletions } from './nodes/dtRoot';
+import { dtSameNodeCompletions } from './nodes/dtSameNode';
+import { dtEnumHasValueCompletions } from './property/dtEnumHasValue';
+import { dtEnumHasValueByIndexCompletions } from './property/dtEnumHasValueByIndex';
+import { dtEnumIndexCompletions } from './property/dtEnumIndex';
+import { dtEnumIndexByIndexCompletions } from './property/dtEnumIndexByIndex';
+import { dtEnumIndexByIndexOrCompletions } from './property/dtEnumIndexByIndexOr';
+import { dtEnumIndexOrCompletions } from './property/dtEnumIndexOr';
+import { dtPhaCompletions } from './property/dtPha';
+import { dtPhaByIndexCompletions } from './property/dtPhaByIndex';
+import { dtPhaByNameCompletions } from './property/dtPhaByName';
+import { dtPhaByNameOrCompletions } from './property/dtPhaByNameOr';
+import { dtPhaOrCompletions } from './property/dtPhaOr';
+import { dtPhandleCompletions } from './property/dtPhandle';
+import { dtPhandleByIndexCompletions } from './property/dtPhandleByIndex';
+import { dtPhandleByNameCompletions } from './property/dtPhandleByName';
+import { dtPropCompletions } from './property/dtProp';
+import { dtPropByIndexCompletions } from './property/dtPropByIndex';
+import { dtPropByPhaIndexCompletions } from './property/dtPropByPhaIndex';
+import { dtPropByPhaCompletions } from './property/dtPropByPha';
+import { dtPropByPhaIndexOrCompletions } from './property/dtPropByPhaIndexOr';
+import { dtPropHasIndexCompletions } from './property/dtPropHasIndex';
+import { dtPropHasNameCompletions } from './property/dtPropHasName';
+import { dtPropLastCompletions } from './property/dtPropLast';
+import { dtPropLenCompletions } from './property/dtPropLen';
+import { dtPropLenOrCompletions } from './property/dtPropLenOr';
+import { dtPropOrCompletions } from './property/dtPropOr';
+import { dtStringTokenCompletions } from './property/dtStringToken';
+import { dtStringTokenByIndexCompletions } from './property/dtStringTokenByIndex';
+import { dtStringTokenOrCompletions } from './property/dtStringTokenOr';
+import { dtStringUnquotedCompletions } from './property/dtStringUnquoted';
+import { dtStringUnquotedByIndexCompletions } from './property/dtStringUnquotedByIndex';
+import { dtStringUnquotedOrCompletions } from './property/dtStringUnquotedOr';
+import { dtStringUpperTokenCompletions } from './property/dtStringUpperToken';
+import { dtStringUpperTokenByIndexCompletions } from './property/dtStringUpperTokenByIndex';
+import { dtStringUpperTokenOrCompletions } from './property/dtStringUpperTokenOr';
+import { dtOnBusCompletions } from './bus/dtOnBus';
+import { dtChosenCompletions } from './chosen/dtChosen';
+import { dtHasChosenCompletions } from './chosen/dtHasChosen';
 
 const MACRO_ONLY = [
 	'DT_BUS',
@@ -104,55 +104,55 @@ export async function getCompletions(
 	return (
 		await Promise.all(
 			[
-				dtOnBusComplitions,
+				dtOnBusCompletions,
 				//
-				dtChosenComplitions,
-				dtHasChosenComplitions,
+				dtChosenCompletions,
+				dtHasChosenCompletions,
 				//
-				dtAliasComplitions,
-				dtChildComplitions,
-				dtCompatGetStatusOkComplitions,
-				dtInstComplitions,
-				dtMacroOnlyComplitions,
-				dtNodeLabelComplitions,
-				dtPathComplitions,
-				dtRootComplitions,
-				dtSameNodeComplitions,
+				dtAliasCompletions,
+				dtChildCompletions,
+				dtCompatGetStatusOkCompletions,
+				dtInstCompletions,
+				dtMacroOnlyCompletions,
+				dtNodeLabelCompletions,
+				dtPathCompletions,
+				dtRootCompletions,
+				dtSameNodeCompletions,
 				//
-				dtEnumHasValueByIndexComplitions,
-				dtEnumHasValueComplitions,
-				dtEnumIndexByIndexComplitions,
-				dtEnumIndexByIndexOrComplitions,
-				dtEnumIndexComplitions,
-				dtEnumIndexOrComplitions,
-				dtPhaByIndexComplitions,
-				dtPhaByNameComplitions,
-				dtPhaByNameOrComplitions,
-				dtPhaComplitions,
-				dtPhandleByIndexComplitions,
-				dtPhandleByNameComplitions,
-				dtPhandleComplitions,
-				dtPhaOrComplitions,
-				dtPropByIndexComplitions,
-				dtPropByPhaComplitions,
-				dtPropByPhaIndexComplitions,
-				dtPropByPhaIndexOrComplitions,
-				dtPropComplitions,
-				dtPropHasIndexComplitions,
-				dtPropHasNameComplitions,
-				dtPropLastComplitions,
-				dtPropLenComplitions,
-				dtPropLenOrComplitions,
-				dtPropOrComplitions,
-				dtStringTokenComplitions,
-				dtStringTokenByIndexComplitions,
-				dtStringTokenOrComplitions,
-				dtStringUnquotedComplitions,
-				dtStringUnquotedByIndexComplitions,
-				dtStringUnquotedOrComplitions,
-				dtStringUpperTokenComplitions,
-				dtStringUpperTokenByIndexComplitions,
-				dtStringUpperTokenOrComplitions,
+				dtEnumHasValueByIndexCompletions,
+				dtEnumHasValueCompletions,
+				dtEnumIndexByIndexCompletions,
+				dtEnumIndexByIndexOrCompletions,
+				dtEnumIndexCompletions,
+				dtEnumIndexOrCompletions,
+				dtPhaByIndexCompletions,
+				dtPhaByNameCompletions,
+				dtPhaByNameOrCompletions,
+				dtPhaCompletions,
+				dtPhandleByIndexCompletions,
+				dtPhandleByNameCompletions,
+				dtPhandleCompletions,
+				dtPhaOrCompletions,
+				dtPropByIndexCompletions,
+				dtPropByPhaCompletions,
+				dtPropByPhaIndexCompletions,
+				dtPropByPhaIndexOrCompletions,
+				dtPropCompletions,
+				dtPropHasIndexCompletions,
+				dtPropHasNameCompletions,
+				dtPropLastCompletions,
+				dtPropLenCompletions,
+				dtPropLenOrCompletions,
+				dtPropOrCompletions,
+				dtStringTokenCompletions,
+				dtStringTokenByIndexCompletions,
+				dtStringTokenOrCompletions,
+				dtStringUnquotedCompletions,
+				dtStringUnquotedByIndexCompletions,
+				dtStringUnquotedOrCompletions,
+				dtStringUpperTokenCompletions,
+				dtStringUpperTokenByIndexCompletions,
+				dtStringUpperTokenOrCompletions,
 			].flatMap(
 				async (fn) =>
 					await fn({
@@ -166,7 +166,7 @@ export async function getCompletions(
 	).flat();
 }
 
-function dtMacroOnlyComplitions({
+function dtMacroOnlyCompletions({
 	macro,
 }: ResolveMacroRequest): CompletionItem[] {
 	if (!macro.macro) {

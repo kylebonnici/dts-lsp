@@ -20,7 +20,7 @@ import { NodePathRef } from '../../../ast/dtc/values/nodePath';
 import { ResolveMacroRequest } from '../../../dtMacro/helpers';
 import { genericPropertyCompletion } from './genericProp';
 
-export async function dtPhandleByIndexComplitions(
+export async function dtPhandleByIndexCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	return genericPropertyCompletion(

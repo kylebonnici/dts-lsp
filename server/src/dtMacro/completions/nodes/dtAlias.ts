@@ -24,7 +24,7 @@ import { ResolveMacroRequest, toCIdentifier } from '../../../dtMacro/helpers';
 import { Node } from '../../../context/node';
 import { LabelRef } from '../../../ast/dtc/labelRef';
 
-export async function dtAliasComplitions({
+export async function dtAliasCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {

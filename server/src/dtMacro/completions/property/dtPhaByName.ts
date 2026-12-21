@@ -58,7 +58,7 @@ export async function getNameCompletion(
 	);
 }
 
-export async function dtPhaByNameComplitions(
+export async function dtPhaByNameCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = resolveMacroRequest;

@@ -19,7 +19,7 @@ import { ResolveMacroRequest } from '../../helpers';
 import { genericPropertyCompletion } from './genericProp';
 import { getCellNameCompletion } from './dtPha';
 
-export async function dtPhaOrComplitions(
+export async function dtPhaOrCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = resolveMacroRequest;

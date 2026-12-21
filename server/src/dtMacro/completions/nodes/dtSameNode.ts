@@ -21,7 +21,7 @@ import {
 } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 
-export function dtSameNodeComplitions({
+export function dtSameNodeCompletions({
 	macro,
 }: ResolveMacroRequest): CompletionItem[] {
 	if (macro.macro && macro.macro && 'DT_SAME_NODE'.startsWith(macro.macro)) {

@@ -19,7 +19,7 @@ import { ResolveMacroRequest } from '../../helpers';
 import { StringValue } from '../../../ast/dtc/values/string';
 import { genericPropertyCompletion } from './genericProp';
 
-export async function dtStringUnquotedByIndexComplitions(
+export async function dtStringUnquotedByIndexCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	return genericPropertyCompletion(

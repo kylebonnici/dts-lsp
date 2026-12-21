@@ -21,7 +21,7 @@ import {
 } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 
-export async function dtNodeLabelComplitions({
+export async function dtNodeLabelCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {

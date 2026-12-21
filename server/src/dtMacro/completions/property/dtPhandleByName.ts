@@ -21,7 +21,7 @@ import { ResolveMacroRequest } from '../../helpers';
 import { genericPropertyCompletion } from './genericProp';
 import { getNameCompletion } from './dtPhaByName';
 
-export async function dtPhandleByNameComplitions(
+export async function dtPhandleByNameCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = resolveMacroRequest;

@@ -82,7 +82,7 @@ export async function getCellNameCompletion(
 	);
 }
 
-export async function dtPhaComplitions(
+export async function dtPhaCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	if (resolveMacroRequest.macro.argIndexInParent === 2) {

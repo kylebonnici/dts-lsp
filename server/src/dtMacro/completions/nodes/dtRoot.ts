@@ -17,7 +17,7 @@
 import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 
-export async function dtRootComplitions({
+export async function dtRootCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {

@@ -20,7 +20,7 @@ import { genericPropertyCompletion } from './genericProp';
 import { getCellNameCompletion } from './dtPha';
 import { getNameCompletion } from './dtPhaByName';
 
-export async function dtPhaByNameOrComplitions(
+export async function dtPhaByNameOrCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = resolveMacroRequest;

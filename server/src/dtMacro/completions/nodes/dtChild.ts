@@ -22,7 +22,7 @@ import {
 import { dtMacroToNode } from '../../..//dtMacro/macro/dtMacroToNode';
 import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export async function dtChildComplitions({
+export async function dtChildCompletions({
 	macro,
 	document,
 	context,

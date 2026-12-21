@@ -21,7 +21,7 @@ import {
 } from 'vscode-languageserver';
 import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export function dtCompatGetStatusOkComplitions({
+export function dtCompatGetStatusOkCompletions({
 	macro,
 	context,
 }: ResolveMacroRequest): CompletionItem[] {

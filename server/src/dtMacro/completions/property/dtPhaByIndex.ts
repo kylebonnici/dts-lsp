@@ -51,7 +51,7 @@ export async function getIndexCompletion(
 	);
 }
 
-export async function dtPhaByIndexComplitions(
+export async function dtPhaByIndexCompletions(
 	resolveMacroRequest: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	if (resolveMacroRequest.macro.argIndexInParent === 2) {
