@@ -217,6 +217,10 @@ definitions:
               - array
             description: |
               If this property is omitted from the DeviceTree node, its value is determined by the default value.
+          specifier-space:
+            type: string
+          deprecated:
+             type: boolean
           min:
              type: integer
           max:
