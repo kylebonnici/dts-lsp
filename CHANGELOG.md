@@ -59,6 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Fixed `Go to Definition` for include directives to use the correct target file range,
   preventing incorrect navigation and out-of-range cursor errors. [Fixed by [BenJurewicz](https://github.com/BenJurewicz)]
+- Fixed issue with compilation showing all macros when label references are expected.
 
 ## [0.15.1] - 2026-11-21
 

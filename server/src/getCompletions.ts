@@ -47,7 +47,6 @@ import { DeleteBase } from './ast/dtc/delete';
 import { NodeType } from './dtsTypes/types';
 import { FunctionDefinition } from './ast/cPreprocessors/functionDefinition';
 import { CIdentifier } from './ast/cPreprocessors/cIdentifier';
-import { StringValue } from './ast/dtc/values/string';
 
 function getIncludePathItems(
 	result: SearchableResult | undefined,
@@ -490,7 +489,7 @@ function getPropertyAssignMacroItems(
 			result.item instanceof Property &&
 			result.item.ast.assignOperatorToken
 		) ||
-		result.ast instanceof StringValue
+		!(result.ast instanceof CIdentifier)
 	) {
 		return [];
 	}
