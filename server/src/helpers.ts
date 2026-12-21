@@ -1378,6 +1378,10 @@ export const standardTypeIssueIssuesToMessage = (
 					return `Assignment exceeds max-len of ${issue.templateStrings[1]} for property "${issue.templateStrings[0]}"`;
 				case StandardTypeIssue.MIN_LENGTH:
 					return `INTRO has missing values. It must have a minimum of ${issue.templateStrings[1]} ${issue.templateStrings[1] === '1' ? 'entry' : 'entries'}`;
+				case StandardTypeIssue.TARGET_ON_BUS:
+					return `INTRO phandle must be on bus "${issue.templateStrings[1]}".`;
+				case StandardTypeIssue.TARGET_COMPATIBLE:
+					return `INTRO phandle must point to a node implementing one of the following compatibles: [${issue.templateStrings[1]}].`;
 			}
 		})
 		.join(' or ')

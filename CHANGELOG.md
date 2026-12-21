@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 # Added
 
+- Added diagnostics for `target-compatibles` violations.
+- Added diagnostics for `target-on-bus` violations.
+- Added completion filters when `target-compatibles` is in use for a property.
+- Added completion filters when `target-on-bus` is in use for a property.
 - Zephyr DT macro API resolution in: [Contribution by [pdgendt](https://github.com/pdgendt)]
     - .cc
     - .cxx

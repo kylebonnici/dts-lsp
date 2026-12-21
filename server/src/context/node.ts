@@ -645,6 +645,10 @@ export class Node {
 		return this._nodes;
 	}
 
+	get subNodeTree(): Node[] {
+		return [this, ...this.nodes.flatMap((n) => n.subNodeTree)];
+	}
+
 	get deletedNodes() {
 		return this._deletedNodes;
 	}

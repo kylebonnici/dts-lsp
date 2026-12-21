@@ -104,6 +104,8 @@ export enum StandardTypeIssue {
 	MAX_VALUE,
 	MIN_LENGTH,
 	MAX_LENGTH,
+	TARGET_ON_BUS,
+	TARGET_COMPATIBLE,
 }
 
 export enum SyntaxIssue {

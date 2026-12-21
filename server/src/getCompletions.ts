@@ -127,10 +127,31 @@ function getRefLabelsItems(
 		return resolveNonDeletedLabels(node, inScope);
 	};
 
+	const propType =
+		result.item.parent.nodeType?.zephyrBinding?.properties?.[
+			result.item.name
+		];
+	const targetOnBus = propType?.['target-on-bus'];
+	const targetCompatibles = propType?.['target-compatibles'];
+
 	const map = new Map<string, LabelAssign>();
-	getScopeItems(result.runtime.rootNode).forEach((l) =>
-		map.set(l.label.value, l),
-	);
+	getScopeItems(result.runtime.rootNode)
+		.filter((l) => {
+			let keep = true;
+			if (targetOnBus) {
+				keep &&= (l.lastLinkedTo?.nodeType?.bus ?? []).includes(
+					targetOnBus,
+				);
+			}
+
+			if (targetCompatibles) {
+				const compat = l.lastLinkedTo?.nodeType?.compatible;
+				keep &&= !!compat && targetCompatibles.includes(compat);
+			}
+
+			return keep;
+		})
+		.forEach((l) => map.set(l.label.value, l));
 
 	return Array.from(map).map(([, l]) => ({
 		label: `${l.label.value}`,
@@ -418,6 +439,40 @@ function getNodeRefPathsItems(
 				.map((n) => n.node) ?? []),
 		];
 	};
+
+	if (result.item instanceof Property) {
+		const propType =
+			result.item.parent.nodeType?.zephyrBinding?.properties?.[
+				result.item.name
+			];
+		const targetOnBus = propType?.['target-on-bus'];
+		const targetCompatibles = propType?.['target-compatibles'];
+
+		if (targetOnBus || targetCompatibles) {
+			const items = result.runtime.rootNode.subNodeTree.filter((v) => {
+				let keep = true;
+
+				if (targetOnBus) {
+					keep &&= (v.nodeType?.bus ?? []).includes(targetOnBus);
+				}
+
+				if (targetCompatibles) {
+					const compat = v.nodeType?.compatible;
+					keep &&= !!compat && targetCompatibles.includes(compat);
+				}
+
+				return keep;
+			});
+
+			return items.map((node) => ({
+				label: node.pathString,
+				kind: CompletionItemKind.Variable,
+				documentation: node.toMarkupContent(
+					result.runtime.context.macros,
+				),
+			}));
+		}
+	}
 
 	return getScopeItems().map((node) => ({
 		label: `/${[...nodePath, node.fullName].join('/')}`,

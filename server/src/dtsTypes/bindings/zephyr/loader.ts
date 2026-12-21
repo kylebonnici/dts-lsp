@@ -1089,6 +1089,73 @@ const generateZephyrTypeCheck = (
 		}
 
 		if (
+			myProperty['target-on-bus'] &&
+			(myProperty.type === 'phandle' || myProperty.type === 'phandles')
+		) {
+			const bus = myProperty['target-on-bus'];
+			p.ast.getFlatAstValues()?.forEach((v) => {
+				let linkedToBus: string[] | undefined = undefined;
+				if (v instanceof LabelRef) {
+					linkedToBus = v.linksTo?.nodeType?.bus ?? [];
+				} else if (v instanceof NodePathRef) {
+					linkedToBus =
+						v.path?.pathParts.at(-1)?.linksTo?.nodeType?.bus ?? [];
+				}
+
+				if (v && !linkedToBus?.includes(bus)) {
+					issues.push(
+						genStandardTypeDiagnostic(
+							StandardTypeIssue.TARGET_ON_BUS,
+							v.firstToken,
+							v.lastToken,
+							v,
+							{
+								templateStrings: [p.name, bus],
+							},
+						),
+					);
+				}
+			});
+		}
+
+		if (
+			myProperty['target-compatibles'] &&
+			(myProperty.type === 'phandle' || myProperty.type === 'phandles')
+		) {
+			const compatibles = myProperty['target-compatibles'];
+			p.ast.getFlatAstValues()?.forEach((v) => {
+				let linkedToCompatible: string | undefined = undefined;
+				if (v instanceof LabelRef) {
+					linkedToCompatible = v.linksTo?.nodeType?.compatible;
+				} else if (v instanceof NodePathRef) {
+					linkedToCompatible =
+						v.path?.pathParts.at(-1)?.linksTo?.nodeType?.compatible;
+				}
+
+				if (
+					linkedToCompatible &&
+					v &&
+					!compatibles?.includes(linkedToCompatible)
+				) {
+					issues.push(
+						genStandardTypeDiagnostic(
+							StandardTypeIssue.TARGET_COMPATIBLE,
+							v.firstToken,
+							v.lastToken,
+							v,
+							{
+								templateStrings: [
+									p.name,
+									compatibles.join(','),
+								],
+							},
+						),
+					);
+				}
+			});
+		}
+
+		if (
 			myProperty.type === 'phandle' ||
 			myProperty.type === 'phandles' ||
 			myProperty.type === 'path'

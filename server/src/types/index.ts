@@ -431,6 +431,8 @@ export type ZephyrBindingsProperty = {
 	max?: number;
 	'min-len'?: number;
 	'max-len'?: number;
+	'target-compatibles'?: string[];
+	'target-on-bus'?: string;
 };
 export interface ZephyrBindingYml {
 	filePath: string;
