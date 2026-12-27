@@ -15,27 +15,66 @@
  */
 
 import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
-import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
-import { dtMacroToNode } from '../../../dtMacro/macro/dtMacroToNode';
-import { genericPropertyCompletion } from './genericProp';
+import { DTMacroInfo, ResolveMacroRequest, toCIdentifier } from '../helpers';
+import { dtMacroToNode } from '../../dtMacro/macro/dtMacroToNode';
+import { evalExp } from '../../helpers';
+
+export async function getNameCompletion(
+	{ document, context, position }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+) {
+	const node = await dtMacroToNode({
+		document,
+		macro: parentArgs[0],
+		context,
+		position,
+	});
+
+	const property = node?.properties.find(
+		(p) => toCIdentifier(p.name) === parentArgs.at(1)?.macro,
+	);
+
+	const specifierSpace = property?.nexusMapsTo.at(0)?.specifierSpace;
+	const nameValues = specifierSpace
+		? property.parent.getProperty(`${specifierSpace}-names`)?.ast
+				.quickValues
+		: undefined;
+
+	return (
+		nameValues
+			?.filter((n) => typeof n === 'string')
+			?.map(
+				(name) =>
+					({
+						label: name,
+						kind: CompletionItemKind.Property,
+					}) satisfies CompletionItem,
+			) ?? []
+	);
+}
+
+export function resolveIndex(r: ResolveMacroRequest, indexInParent: number) {
+	const idx = r.macro.parent?.args
+		? evalExp(r.macro.parent.args[indexInParent].macro)
+		: undefined;
+
+	if (typeof idx === 'number') {
+		return idx;
+	}
+}
 
 export async function getCellNameCompletion(
 	{ macro, document, context, position }: ResolveMacroRequest,
-	macroName: string,
-	cellArgIndex: number,
-	mappingIndex: number | string,
+	parentArgs: DTMacroInfo[],
+	mappingIndex: number | string | undefined,
 ) {
-	if (
-		macro.parent?.macro !== macroName ||
-		macro.argIndexInParent !== cellArgIndex ||
-		!macro.parent.args?.length
-	) {
+	if (mappingIndex === undefined) {
 		return [];
 	}
 
 	const node = await dtMacroToNode({
 		document,
-		macro: macro.parent.args[0],
+		macro: parentArgs[0],
 		context,
 		position,
 	});
@@ -79,21 +118,5 @@ export async function getCellNameCompletion(
 					kind: CompletionItemKind.Property,
 				}) satisfies CompletionItem,
 		) ?? []
-	);
-}
-
-export async function dtPhaCompletions(
-	resolveMacroRequest: ResolveMacroRequest,
-): Promise<CompletionItem[]> {
-	if (resolveMacroRequest.macro.argIndexInParent === 2) {
-		return getCellNameCompletion(resolveMacroRequest, 'DT_PHA', 2, 0);
-	}
-
-	return genericPropertyCompletion(
-		resolveMacroRequest,
-		'DT_PHA',
-		1,
-		3,
-		(prop) => !!prop.nexusMapsTo.length,
 	);
 }

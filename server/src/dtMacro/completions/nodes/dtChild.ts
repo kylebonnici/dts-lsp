@@ -14,42 +14,17 @@
  * limitations under the License.
  */
 
-import {
-	CompletionItem,
-	CompletionItemKind,
-	InsertTextFormat,
-} from 'vscode-languageserver';
+import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
 import { dtMacroToNode } from '../../..//dtMacro/macro/dtMacroToNode';
-import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
+import { DTMacroInfo, ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export async function dtChildCompletions({
-	macro,
-	document,
-	context,
-	position,
-}: ResolveMacroRequest): Promise<CompletionItem[]> {
-	if (macro.macro && macro.macro && 'DT_CHILD'.startsWith(macro.macro)) {
-		return [
-			{
-				label: `DT_CHILD(...)`,
-				insertText: `DT_CHILD($1, $2)`,
-				kind: CompletionItemKind.Function,
-				insertTextFormat: InsertTextFormat.Snippet,
-			},
-		];
-	}
-
-	if (
-		macro.parent?.macro !== 'DT_CHILD' ||
-		macro.argIndexInParent !== 1 ||
-		!macro.parent.args?.length
-	) {
-		return [];
-	}
-
+export async function dtChildCompletions(
+	{ document, context, position }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+): Promise<CompletionItem[]> {
 	const node = await dtMacroToNode({
 		document,
-		macro: macro.parent.args[0],
+		macro: parentArgs[0],
 		context,
 		position,
 	});
@@ -63,5 +38,33 @@ export async function dtChildCompletions({
 					documentation: n.toMarkupContent(context.macros),
 				}) satisfies CompletionItem,
 		) ?? []
+	);
+}
+
+export async function dtChildAddressCompletions(
+	{ document, context, position }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+): Promise<CompletionItem[]> {
+	const node = await dtMacroToNode({
+		document,
+		macro: parentArgs[0],
+		context,
+		position,
+	});
+
+	return (
+		node?.nodes
+			.filter((n) => n.address?.length)
+			.map(
+				(n) =>
+					({
+						label:
+							n.address
+								?.map((a) => a?.toString().padStart(8, '0'))
+								?.join('') ?? '',
+						kind: CompletionItemKind.Value,
+						documentation: n.toMarkupContent(context.macros),
+					}) satisfies CompletionItem,
+			) ?? []
 	);
 }

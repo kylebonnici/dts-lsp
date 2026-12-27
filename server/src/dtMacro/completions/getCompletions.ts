@@ -22,70 +22,447 @@ import {
 } from 'vscode-languageserver';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { ContextAware } from '../../runtimeEvaluator';
-import { getMacroAtPosition, ResolveMacroRequest } from '../helpers';
+import {
+	DTMacroInfo,
+	genericBindingsBussesCompletion,
+	genericBindingsClassesCompletion,
+	genericBindingsCompletion,
+	genericStatusEnumCompletion,
+	getMacroAtPosition,
+	ResolveMacroRequest,
+} from '../helpers';
+import { dtPhandleByIndex } from '../macro/properties/dtPhandleByIndex';
+import { dtMacroToNode } from '../macro/dtMacroToNode';
+import { dtPhandle } from '../macro/properties/dtPhandle';
 import { dtAliasCompletions } from './nodes/dtAlias';
-import { dtChildCompletions } from './nodes/dtChild';
-import { dtCompatGetStatusOkCompletions } from './nodes/dtCompatGetStatusOk';
-import { dtInstCompletions } from './nodes/dtInst';
+import { dtChildAddressCompletions, dtChildCompletions } from './nodes/dtChild';
 import { dtNodeLabelCompletions } from './nodes/dtNodeLabel';
 import { dtPathCompletions } from './nodes/dtPath';
 import { dtRootCompletions } from './nodes/dtRoot';
-import { dtSameNodeCompletions } from './nodes/dtSameNode';
-import { dtEnumHasValueCompletions } from './property/dtEnumHasValue';
-import { dtEnumHasValueByIndexCompletions } from './property/dtEnumHasValueByIndex';
-import { dtEnumIndexCompletions } from './property/dtEnumIndex';
-import { dtEnumIndexByIndexCompletions } from './property/dtEnumIndexByIndex';
-import { dtEnumIndexByIndexOrCompletions } from './property/dtEnumIndexByIndexOr';
-import { dtEnumIndexOrCompletions } from './property/dtEnumIndexOr';
-import { dtPhaCompletions } from './property/dtPha';
-import { dtPhaByIndexCompletions } from './property/dtPhaByIndex';
-import { dtPhaByNameCompletions } from './property/dtPhaByName';
-import { dtPhaByNameOrCompletions } from './property/dtPhaByNameOr';
-import { dtPhaOrCompletions } from './property/dtPhaOr';
-import { dtPhandleCompletions } from './property/dtPhandle';
-import { dtPhandleByIndexCompletions } from './property/dtPhandleByIndex';
-import { dtPhandleByNameCompletions } from './property/dtPhandleByName';
-import { dtPropCompletions } from './property/dtProp';
-import { dtPropByIndexCompletions } from './property/dtPropByIndex';
-import { dtPropByPhaIndexCompletions } from './property/dtPropByPhaIndex';
-import { dtPropByPhaCompletions } from './property/dtPropByPha';
-import { dtPropByPhaIndexOrCompletions } from './property/dtPropByPhaIndexOr';
-import { dtPropHasIndexCompletions } from './property/dtPropHasIndex';
-import { dtPropHasNameCompletions } from './property/dtPropHasName';
-import { dtPropLastCompletions } from './property/dtPropLast';
-import { dtPropLenCompletions } from './property/dtPropLen';
-import { dtPropLenOrCompletions } from './property/dtPropLenOr';
-import { dtPropOrCompletions } from './property/dtPropOr';
-import { dtStringTokenCompletions } from './property/dtStringToken';
-import { dtStringTokenByIndexCompletions } from './property/dtStringTokenByIndex';
-import { dtStringTokenOrCompletions } from './property/dtStringTokenOr';
-import { dtStringUnquotedCompletions } from './property/dtStringUnquoted';
-import { dtStringUnquotedByIndexCompletions } from './property/dtStringUnquotedByIndex';
-import { dtStringUnquotedOrCompletions } from './property/dtStringUnquotedOr';
-import { dtStringUpperTokenCompletions } from './property/dtStringUpperToken';
-import { dtStringUpperTokenByIndexCompletions } from './property/dtStringUpperTokenByIndex';
-import { dtStringUpperTokenOrCompletions } from './property/dtStringUpperTokenOr';
-import { dtOnBusCompletions } from './bus/dtOnBus';
-import { dtChosenCompletions } from './chosen/dtChosen';
-import { dtHasChosenCompletions } from './chosen/dtHasChosen';
+import {
+	allPhandleTypeArrayPropertyCompletion,
+	chosenPropertyCompletion,
+	genericPropertyCompletion,
+	nonPhandelArrayPropertyCompletion,
+	phandleArrayPropertyCompletion,
+	phandlePropertyCompletion,
+	phaPropertyCompletion,
+	stringArrayPropertyCompletion,
+	stringPropertyCompletion,
+} from './genericPropHelpers';
+import {
+	getCellNameCompletion,
+	getNameCompletion,
+	resolveIndex,
+} from './helpers';
 
-const MACRO_ONLY = [
-	'DT_BUS',
-	//
-	'DT_CHILD_NUM',
-	'DT_CHILD_NUM_STATUS_OKAY',
-	'DT_GPARENT',
-	'DT_HAS_ALIAS',
-	'DT_NODE_CHILD_IDX',
-	'DT_NODE_FULL_NAME',
-	'DT_NODE_FULL_NAME_TOKEN',
-	'DT_NODE_FULL_NAME_UNQUOTED',
-	'DT_NODE_FULL_NAME_UPPER_TOKEN',
-	'DT_NODE_HASH',
-	'DT_NODE_PATH',
-	'DT_NODELABEL_STRING_ARRAY',
-	'DT_PARENT',
-	//
+function noopCompletion(): CompletionItem[] {
+	return [];
+}
+
+type CompletionFnType = (
+	request: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+) => CompletionItem[] | Promise<CompletionItem[]>;
+
+type CompletionMeta = [string, CompletionFnType[] | CompletionFnType];
+
+const BUS_HELPERS: CompletionMeta[] = [
+	['DT_BUS', [noopCompletion]],
+	['DT_ON_BUS', [noopCompletion, genericBindingsBussesCompletion]],
+];
+
+const CHOSEN: CompletionMeta[] = [
+	['DT_CHOSEN', [chosenPropertyCompletion]],
+	['DT_HAS_CHOSEN', [chosenPropertyCompletion]],
+];
+
+const NODE_IDENTIFERERS_HELPERS: CompletionMeta[] = [
+	['DT_ROOT', dtRootCompletions],
+	['DT_PATH', [dtPathCompletions]],
+	['DT_NODELABEL', [dtNodeLabelCompletions]],
+	['DT_NODELABEL_C_TOKEN_BY_IDX', [noopCompletion, noopCompletion]], //
+	['DT_NODELABEL_C_TOKEN', [noopCompletion]],
+	['DT_ALIAS', [dtAliasCompletions]],
+	['DT_HAS_ALIAS', [dtAliasCompletions]],
+	['DT_NODE_HASH', [noopCompletion]],
+	['DT_INST', [noopCompletion, genericBindingsCompletion]],
+	['DT_PARENT', [noopCompletion]],
+	['DT_GPARENT', [noopCompletion]],
+	['DT_CHILD', [noopCompletion, dtChildCompletions]],
+	['DT_CHILD_BY_UNIT_ADDR_INT', [noopCompletion, dtChildAddressCompletions]],
+	['DT_COMPAT_GET_ANY_STATUS_OKAY', [genericBindingsCompletion]],
+	['DT_NODE_PATH', [noopCompletion]],
+	['DT_NODE_FULL_NAME', [noopCompletion]],
+	['DT_NODE_FULL_NAME_UNQUOTED', [noopCompletion]],
+	['DT_NODE_FULL_NAME_TOKEN', [noopCompletion]],
+	['DT_NODE_FULL_NAME_UPPER_TOKEN', [noopCompletion]],
+	['DT_NODE_CHILD_IDX', [noopCompletion]],
+	['DT_CHILD_NUM', [noopCompletion]],
+	['DT_CHILD_NUM_STATUS_OKAY', [noopCompletion]],
+	[
+		'DT_DESCENDANT_NUM_ON_BUS',
+		[noopCompletion, genericBindingsBussesCompletion],
+	],
+	[
+		'DT_DESCENDANT_NUM_ON_BUS_STATUS_OKAY',
+		[noopCompletion, genericBindingsBussesCompletion],
+	],
+	['DT_SAME_NODE', [noopCompletion, noopCompletion]],
+	['DT_NODELABEL_STRING_ARRAY', [noopCompletion]],
+];
+
+const EXISTANCE_CHECKS: CompletionMeta[] = [
+	['DT_NODE_EXISTS', [noopCompletion]],
+	['DT_NODE_HAS_STATUS', [noopCompletion, genericStatusEnumCompletion]],
+	['DT_NODE_HAS_STATUS_OKAY', [noopCompletion]],
+	['DT_HAS_COMPAT_STATUS_OKAY', [genericBindingsCompletion]],
+	['DT_NUM_INST_STATUS_OKAY', [genericBindingsCompletion]],
+	['DT_HAS_CLASS_STATUS_OKAY', [genericBindingsClassesCompletion]],
+	['DT_NUM_CLASS_STATUS_OKAY', [genericBindingsClassesCompletion]],
+	['DT_NODE_HAS_COMPAT', [noopCompletion, genericBindingsCompletion]],
+	['DT_NODE_HAS_CLASS', [noopCompletion, genericBindingsClassesCompletion]],
+	['DT_BINDING_COMPAT_TOKEN', [noopCompletion]],
+	['DT_BINDING_COMPAT_UPPER_TOKEN', [noopCompletion]],
+	['DT_BINDING_COMPAT_UNQUOTED', [noopCompletion]],
+	[
+		'DT_NODE_HAS_COMPAT_STATUS',
+		[
+			noopCompletion,
+			genericBindingsCompletion,
+			genericStatusEnumCompletion,
+		],
+	],
+	['DT_NODE_HAS_PROP', [noopCompletion, genericPropertyCompletion]],
+	[
+		'DT_PHA_HAS_CELL_AT_IDX',
+		[
+			noopCompletion,
+			phaPropertyCompletion,
+			noopCompletion,
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, resolveIndex(r, 2));
+			},
+		],
+	],
+	[
+		'DT_PHA_HAS_CELL',
+		[
+			noopCompletion,
+			phaPropertyCompletion,
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, 0);
+			},
+		],
+	],
+	[
+		'DT_FOREACH_PHA_CELL_BY_IDX',
+		[noopCompletion, phaPropertyCompletion, noopCompletion, noopCompletion],
+	],
+	[
+		'DT_FOREACH_PHA_CELL_BY_IDX_SEP',
+		[
+			noopCompletion,
+			phaPropertyCompletion,
+			noopCompletion,
+			noopCompletion,
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PHA_NUM_CELLS_BY_IDX',
+		[noopCompletion, phaPropertyCompletion, noopCompletion],
+	],
+	[
+		'DT_PHA_ELEM_NAME_BY_IDX',
+		[noopCompletion, phaPropertyCompletion, noopCompletion],
+	],
+	[
+		'DT_FOREACH_PHA_CELL_BY_NAME',
+		[
+			noopCompletion,
+			phaPropertyCompletion,
+			getNameCompletion,
+			noopCompletion,
+		],
+	],
+	[
+		'DT_FOREACH_PHA_CELL_BY_NAME_SEP',
+		[
+			noopCompletion,
+			phaPropertyCompletion,
+			getNameCompletion,
+			noopCompletion,
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PHA_NUM_CELLS_BY_NAME',
+		[noopCompletion, phaPropertyCompletion, getNameCompletion],
+	],
+	[
+		'DT_PHA_ELEM_IDX_BY_NAME',
+		[noopCompletion, phaPropertyCompletion, getNameCompletion],
+	],
+];
+
+const PROPERTY_ACCESSORS: CompletionMeta[] = [
+	['DT_PROP', [noopCompletion, nonPhandelArrayPropertyCompletion]],
+	['DT_PROP_LEN', [noopCompletion, nonPhandelArrayPropertyCompletion]],
+	[
+		'DT_PROP_LEN_OR',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion],
+	],
+	[
+		'DT_PROP_HAS_IDX',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion],
+	],
+	[
+		'DT_PROP_HAS_NAME',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, getNameCompletion],
+	],
+	[
+		'DT_PROP_BY_IDX',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion],
+	],
+	['DT_PROP_LAST', [noopCompletion, nonPhandelArrayPropertyCompletion]],
+	['DT_PROP_OR', [noopCompletion, nonPhandelArrayPropertyCompletion]],
+	[
+		'DT_ENUM_IDX_BY_IDX',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion], //
+	],
+	['DT_ENUM_IDX', [noopCompletion, nonPhandelArrayPropertyCompletion]],
+	[
+		'DT_ENUM_IDX_BY_IDX_OR',
+		[
+			noopCompletion,
+			nonPhandelArrayPropertyCompletion,
+			noopCompletion, //
+			noopCompletion,
+		],
+	],
+	[
+		'DT_ENUM_IDX_OR',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion],
+	],
+	[
+		'DT_ENUM_HAS_VALUE_BY_IDX',
+		[
+			noopCompletion,
+			nonPhandelArrayPropertyCompletion,
+			noopCompletion, //
+			noopCompletion, //
+		],
+	],
+	[
+		'DT_ENUM_HAS_VALUE',
+		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion], //
+	],
+	['DT_STRING_TOKEN', [noopCompletion, stringPropertyCompletion]],
+	[
+		'DT_STRING_TOKEN_OR',
+		[noopCompletion, stringPropertyCompletion, noopCompletion],
+	],
+	['DT_STRING_UPPER_TOKEN', [noopCompletion, stringPropertyCompletion]],
+	[
+		'DT_STRING_UPPER_TOKEN_OR',
+		[noopCompletion, stringPropertyCompletion, noopCompletion],
+	],
+	['DT_STRING_UNQUOTED', [noopCompletion, stringPropertyCompletion]],
+	[
+		'DT_STRING_UNQUOTED_OR',
+		[noopCompletion, stringPropertyCompletion, noopCompletion],
+	],
+	[
+		'DT_STRING_TOKEN_BY_IDX',
+		[noopCompletion, stringArrayPropertyCompletion, noopCompletion], //
+	],
+	[
+		'DT_STRING_TOKEN_BY_IDX_OR',
+		[
+			noopCompletion,
+			stringArrayPropertyCompletion,
+			noopCompletion, //
+			noopCompletion,
+		],
+	],
+	[
+		'DT_STRING_UPPER_TOKEN_BY_IDX',
+		[
+			noopCompletion,
+			stringArrayPropertyCompletion,
+			noopCompletion, //
+		],
+	],
+	[
+		'DT_STRING_UNQUOTED_BY_IDX',
+		[
+			noopCompletion,
+			stringArrayPropertyCompletion,
+			noopCompletion, //
+		],
+	],
+	[
+		'DT_PROP_BY_PHANDLE_IDX',
+		[
+			noopCompletion,
+			allPhandleTypeArrayPropertyCompletion,
+			noopCompletion, //
+			(r, pa) =>
+				genericPropertyCompletion(
+					r,
+					pa,
+					(prop) => !prop.nexusMapsTo.length,
+					() =>
+						dtPhandleByIndex(
+							{
+								...r,
+								macro: {
+									macro: 'DT_PHANDLE_BY_IDX',
+									args: pa.slice(0, 3),
+								},
+							},
+							dtMacroToNode,
+						),
+				),
+		],
+	],
+	[
+		'DT_PROP_BY_PHANDLE_IDX_OR',
+		[
+			noopCompletion,
+			allPhandleTypeArrayPropertyCompletion,
+			noopCompletion, //
+			(r, pa) =>
+				genericPropertyCompletion(
+					r,
+					pa,
+					(prop) => !prop.nexusMapsTo.length,
+					() =>
+						dtPhandleByIndex(
+							{
+								...r,
+								macro: {
+									macro: 'DT_PHANDLE_BY_IDX',
+									args: pa.slice(0, 3),
+								},
+							},
+							dtMacroToNode,
+						),
+				),
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PROP_BY_PHANDLE',
+		[
+			noopCompletion,
+			phandlePropertyCompletion,
+			(r, pa) =>
+				genericPropertyCompletion(
+					r,
+					pa,
+					(prop) => !prop.nexusMapsTo.length,
+					() =>
+						dtPhandle(
+							{
+								...r,
+								macro: {
+									macro: 'DT_PHANDLE',
+									args: pa.slice(0, 2),
+								},
+							},
+							dtMacroToNode,
+						),
+				),
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PHA_BY_IDX',
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			noopCompletion, //
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, resolveIndex(r, 3));
+			},
+		],
+	],
+	[
+		'DT_PHA_BY_IDX_OR',
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			noopCompletion, //
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, resolveIndex(r, 3));
+			},
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PHA',
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, 0);
+			},
+		],
+	],
+	[
+		'DT_PHA_OR',
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, 0);
+			},
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PHA_BY_NAME',
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			getNameCompletion,
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, 0);
+			},
+		],
+	],
+	[
+		'DT_PHA_BY_NAME_OR',
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			getNameCompletion,
+			(r, pa) => {
+				return getCellNameCompletion(r, pa, 0);
+			},
+			noopCompletion,
+		],
+	],
+	[
+		'DT_PHANDLE_BY_NAME',
+		[noopCompletion, phandleArrayPropertyCompletion, getNameCompletion],
+	],
+	[
+		'DT_PHANDLE_BY_IDX',
+		[noopCompletion, phandleArrayPropertyCompletion, noopCompletion], //
+	],
+	['DT_PHANDLE', [noopCompletion, phandleArrayPropertyCompletion]],
+];
+
+const MACROS: CompletionMeta[] = [
+	['DT_BUS', [noopCompletion]],
+	...BUS_HELPERS,
+	...CHOSEN,
+	...NODE_IDENTIFERERS_HELPERS,
+	...EXISTANCE_CHECKS,
+	...PROPERTY_ACCESSORS,
 ];
 
 export async function getCompletions(
@@ -102,83 +479,61 @@ export async function getCompletions(
 	}
 
 	return (
-		await Promise.all(
-			[
-				dtOnBusCompletions,
-				//
-				dtChosenCompletions,
-				dtHasChosenCompletions,
-				//
-				dtAliasCompletions,
-				dtChildCompletions,
-				dtCompatGetStatusOkCompletions,
-				dtInstCompletions,
-				dtMacroOnlyCompletions,
-				dtNodeLabelCompletions,
-				dtPathCompletions,
-				dtRootCompletions,
-				dtSameNodeCompletions,
-				//
-				dtEnumHasValueByIndexCompletions,
-				dtEnumHasValueCompletions,
-				dtEnumIndexByIndexCompletions,
-				dtEnumIndexByIndexOrCompletions,
-				dtEnumIndexCompletions,
-				dtEnumIndexOrCompletions,
-				dtPhaByIndexCompletions,
-				dtPhaByNameCompletions,
-				dtPhaByNameOrCompletions,
-				dtPhaCompletions,
-				dtPhandleByIndexCompletions,
-				dtPhandleByNameCompletions,
-				dtPhandleCompletions,
-				dtPhaOrCompletions,
-				dtPropByIndexCompletions,
-				dtPropByPhaCompletions,
-				dtPropByPhaIndexCompletions,
-				dtPropByPhaIndexOrCompletions,
-				dtPropCompletions,
-				dtPropHasIndexCompletions,
-				dtPropHasNameCompletions,
-				dtPropLastCompletions,
-				dtPropLenCompletions,
-				dtPropLenOrCompletions,
-				dtPropOrCompletions,
-				dtStringTokenCompletions,
-				dtStringTokenByIndexCompletions,
-				dtStringTokenOrCompletions,
-				dtStringUnquotedCompletions,
-				dtStringUnquotedByIndexCompletions,
-				dtStringUnquotedOrCompletions,
-				dtStringUpperTokenCompletions,
-				dtStringUpperTokenByIndexCompletions,
-				dtStringUpperTokenOrCompletions,
-			].flatMap(
-				async (fn) =>
-					await fn({
-						document,
-						context,
-						macro,
-						position: location.position,
-					}),
-			),
-		)
+		await dtMacroCompletions({
+			document,
+			context,
+			macro,
+			position: location.position,
+		})
 	).flat();
 }
 
-function dtMacroOnlyCompletions({
-	macro,
-}: ResolveMacroRequest): CompletionItem[] {
+async function dtMacroCompletions(
+	request: ResolveMacroRequest,
+): Promise<CompletionItem[]> {
+	const { macro } = request;
 	if (!macro.macro) {
 		return [];
 	}
-	return MACRO_ONLY.filter((m) => m.startsWith(macro.macro)).map(
-		(m) =>
-			({
-				label: `${m}(...)`,
-				insertText: `${m}($1)`,
-				kind: CompletionItemKind.Function,
-				insertTextFormat: InsertTextFormat.Snippet,
-			}) satisfies CompletionItem,
-	);
+
+	return (
+		await Promise.all(
+			MACROS.flatMap(async ([m, argCompletion]) => {
+				if (m.startsWith(macro.macro)) {
+					if (Array.isArray(argCompletion)) {
+						return [
+							{
+								label: `${m}(...)`,
+								insertText: `${m}(${Array.from({
+									length: argCompletion.length,
+								})
+									.map((_, i) => `$${i}`)
+									.join(', ')})`,
+								kind: CompletionItemKind.Function,
+								insertTextFormat: InsertTextFormat.Snippet,
+							} satisfies CompletionItem as CompletionItem,
+						];
+					} else {
+						return argCompletion(request, macro.parent?.args ?? []);
+					}
+				}
+
+				if (
+					macro.parent?.macro !== m ||
+					macro.argIndexInParent === undefined ||
+					!macro.parent?.args?.length ||
+					!Array.isArray(argCompletion)
+				) {
+					return [];
+				}
+
+				return (
+					(await argCompletion.at(macro.argIndexInParent)?.(
+						request,
+						macro.parent.args,
+					)) ?? []
+				);
+			}),
+		)
+	).flat();
 }

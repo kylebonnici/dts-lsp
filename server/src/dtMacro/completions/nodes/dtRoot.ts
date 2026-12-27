@@ -18,20 +18,16 @@ import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 
 export async function dtRootCompletions({
-	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {
-	if (macro.macro && macro.macro && 'DT_ROOT'.startsWith(macro.macro)) {
-		const runtime = await context.getRuntime();
-		return [
-			{
-				label: `DT_ROOT`,
-				kind: CompletionItemKind.Class,
-				documentation: runtime.rootNode.toMarkupContent(
-					runtime.context.macros,
-				),
-			},
-		];
-	}
-	return [];
+	const runtime = await context.getRuntime();
+	return [
+		{
+			label: `DT_ROOT`,
+			kind: CompletionItemKind.Class,
+			documentation: runtime.rootNode.toMarkupContent(
+				runtime.context.macros,
+			),
+		},
+	];
 }
