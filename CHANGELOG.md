@@ -22,7 +22,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Code Completion, Hover, Go to Definition and Go to Declaration in C/C++ files for:
     - **Node identifiers and helpers**
         - DT_CHILD_BY_UNIT_ADDR_INT
-- Hover and Completion in C/C++ files for:
     - **Existence checks**
         - DT_NODE_EXISTS
         - DT_NODE_HAS_STATUS

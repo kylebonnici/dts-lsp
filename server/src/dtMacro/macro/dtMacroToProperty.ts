@@ -21,6 +21,19 @@ import { dtPhandle } from './properties/dtPhandle';
 import { dtPhandleByIndex } from './properties/dtPhandleByIndex';
 
 const simplePropertyMacros = [
+	//
+	'DT_NODE_HAS_PROP',
+	'DT_PHA_HAS_CELL_AT_IDX',
+	'DT_PHA_HAS_CELL',
+	'DT_FOREACH_PHA_CELL_BY_IDX',
+	'DT_FOREACH_PHA_CELL_BY_IDX_SEP',
+	'DT_PHA_NUM_CELLS_BY_IDX',
+	'DT_PHA_ELEM_NAME_BY_IDX',
+	'DT_FOREACH_PHA_CELL_BY_NAME',
+	'DT_FOREACH_PHA_CELL_BY_NAME_SEP',
+	'DT_PHA_NUM_CELLS_BY_NAME',
+	'DT_PHA_ELEM_IDX_BY_NAME',
+	//
 	'DT_PROP',
 	'DT_PROP_LEN',
 	'DT_PROP_LEN_OR',
