@@ -20,3 +20,16 @@ import { Node } from '../../../../context/node';
 export function dtChildRaw(node: Node | undefined, childName: string) {
 	return node?.nodes.find((c) => toCIdentifier(c.name) === childName);
 }
+
+export function dtChildAddressRaw(node: Node | undefined, address: string) {
+	if (address.length % 8 !== 0) {
+		address = address.padStart(Math.ceil(address.length / 8) * 8, '0');
+	}
+
+	return node?.nodes.find(
+		(c) =>
+			c.address &&
+			c.address.map((v) => v.toString().padStart(8, '0')).join('') ==
+				address,
+	);
+}
