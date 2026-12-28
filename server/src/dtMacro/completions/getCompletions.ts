@@ -51,6 +51,7 @@ import {
 	stringPropertyCompletion,
 } from './genericPropHelpers';
 import {
+	getArrayIndexCountCompletion,
 	getCellNameCompletion,
 	getNameCompletion,
 	resolveIndex,
@@ -275,14 +276,18 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 	],
 	[
 		'DT_STRING_TOKEN_BY_IDX',
-		[noopCompletion, stringArrayPropertyCompletion, noopCompletion], //
+		[
+			noopCompletion,
+			stringArrayPropertyCompletion,
+			getArrayIndexCountCompletion,
+		],
 	],
 	[
 		'DT_STRING_TOKEN_BY_IDX_OR',
 		[
 			noopCompletion,
 			stringArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			noopCompletion,
 		],
 	],
@@ -291,7 +296,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			stringArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 		],
 	],
 	[
@@ -299,7 +304,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			stringArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 		],
 	],
 	[
@@ -307,7 +312,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			allPhandleTypeArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			(r, pa) =>
 				genericPropertyCompletion(
 					r,
@@ -332,7 +337,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			allPhandleTypeArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			(r, pa) =>
 				genericPropertyCompletion(
 					r,
@@ -383,7 +388,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			phandleArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			(r, pa) => {
 				return getCellNameCompletion(r, pa, resolveIndex(r, 3));
 			},
@@ -394,7 +399,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			phandleArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			(r, pa) => {
 				return getCellNameCompletion(r, pa, resolveIndex(r, 3));
 			},
@@ -451,7 +456,11 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 	],
 	[
 		'DT_PHANDLE_BY_IDX',
-		[noopCompletion, phandleArrayPropertyCompletion, noopCompletion], //
+		[
+			noopCompletion,
+			phandleArrayPropertyCompletion,
+			getArrayIndexCountCompletion,
+		],
 	],
 	['DT_PHANDLE', [noopCompletion, phandleArrayPropertyCompletion]],
 ];

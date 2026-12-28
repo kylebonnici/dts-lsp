@@ -19,6 +19,53 @@ import { DTMacroInfo, ResolveMacroRequest, toCIdentifier } from '../helpers';
 import { dtMacroToNode } from '../../dtMacro/macro/dtMacroToNode';
 import { evalExp } from '../../helpers';
 
+export async function getArrayIndexCountCompletion(
+	{ document, context, position }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+) {
+	const node = await dtMacroToNode({
+		document,
+		macro: parentArgs[0],
+		context,
+		position,
+	});
+
+	const property = node?.properties.find(
+		(p) => toCIdentifier(p.name) === parentArgs.at(1)?.macro,
+	);
+	const propertyType =
+		property?.parent.nodeType?.zephyrBinding?.properties?.[property.name]
+			.type;
+
+	let length = -1;
+	switch (propertyType) {
+		case 'phandle':
+		case 'string':
+		case 'int':
+		case 'var-uint64':
+			length = 1;
+			break;
+		case 'array':
+		case 'phandles':
+		case 'uint8-array':
+		case 'string-array':
+			length = property?.ast.getFlatAstValues()?.length ?? 0;
+			break;
+		case 'phandle-array':
+			length = property?.nexusMapsTo.length ?? -1;
+			break;
+		default:
+			length = -1;
+	}
+
+	return (
+		Array.from({ length }).map((_, i) => ({
+			label: i.toString(),
+			kind: CompletionItemKind.Value,
+		})) ?? []
+	);
+}
+
 export async function getNameCompletion(
 	{ document, context, position }: ResolveMacroRequest,
 	parentArgs: DTMacroInfo[],
