@@ -230,7 +230,11 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 	['DT_PROP_OR', [noopCompletion, nonPhandelArrayPropertyCompletion]],
 	[
 		'DT_ENUM_IDX_BY_IDX',
-		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion], //
+		[
+			noopCompletion,
+			nonPhandelArrayPropertyCompletion,
+			getArrayIndexCountCompletion,
+		],
 	],
 	['DT_ENUM_IDX', [noopCompletion, nonPhandelArrayPropertyCompletion]],
 	[
@@ -238,7 +242,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			nonPhandelArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			noopCompletion,
 		],
 	],
@@ -251,7 +255,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 		[
 			noopCompletion,
 			nonPhandelArrayPropertyCompletion,
-			noopCompletion, //
+			getArrayIndexCountCompletion,
 			noopCompletion, //
 		],
 	],
