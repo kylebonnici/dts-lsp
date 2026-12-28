@@ -55,16 +55,21 @@ export async function dtChildAddressCompletions(
 	return (
 		node?.nodes
 			.filter((n) => n.address?.length)
-			.map(
-				(n) =>
-					({
-						label:
-							n.address
-								?.map((a) => a?.toString().padStart(8, '0'))
-								?.join('') ?? '',
-						kind: CompletionItemKind.Value,
-						documentation: n.toMarkupContent(context.macros),
-					}) satisfies CompletionItem,
-			) ?? []
+			.map((n) => {
+				const intAddress =
+					n.address
+						?.map((a) => a?.toString().padStart(8, '0'))
+						?.join('') ?? '';
+				const hexAddress =
+					n.address
+						?.map((a) => a?.toString(16).padStart(8, '0'))
+						?.join('') ?? '';
+				return {
+					label: `${intAddress} (0x${hexAddress})`,
+					insertText: intAddress,
+					kind: CompletionItemKind.Value,
+					documentation: n.toMarkupContent(context.macros),
+				} satisfies CompletionItem;
+			}) ?? []
 	);
 }
