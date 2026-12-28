@@ -390,7 +390,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 			phandleArrayPropertyCompletion,
 			getArrayIndexCountCompletion,
 			(r, pa) => {
-				return getCellNameCompletion(r, pa, resolveIndex(r, 3));
+				return getCellNameCompletion(r, pa, resolveIndex(r, 2));
 			},
 		],
 	],
@@ -401,7 +401,7 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 			phandleArrayPropertyCompletion,
 			getArrayIndexCountCompletion,
 			(r, pa) => {
-				return getCellNameCompletion(r, pa, resolveIndex(r, 3));
+				return getCellNameCompletion(r, pa, resolveIndex(r, 2));
 			},
 			noopCompletion,
 		],
