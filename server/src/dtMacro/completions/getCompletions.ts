@@ -492,14 +492,11 @@ async function dtMacroCompletions(
 	request: ResolveMacroRequest,
 ): Promise<CompletionItem[]> {
 	const { macro } = request;
-	if (!macro.macro) {
-		return [];
-	}
 
 	return (
 		await Promise.all(
 			MACROS.flatMap(async ([m, argCompletion, isArgv]) => {
-				if (m.startsWith(macro.macro)) {
+				if (macro.macro && m.startsWith(macro.macro)) {
 					if (Array.isArray(argCompletion)) {
 						return [
 							{
