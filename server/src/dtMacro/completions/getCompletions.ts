@@ -53,6 +53,7 @@ import {
 import {
 	getArrayIndexCountCompletion,
 	getCellNameCompletion,
+	getEnumValuesCompletion,
 	getNameCompletion,
 	resolveIndex,
 } from './helpers';
@@ -256,12 +257,16 @@ const PROPERTY_ACCESSORS: CompletionMeta[] = [
 			noopCompletion,
 			nonPhandelArrayPropertyCompletion,
 			getArrayIndexCountCompletion,
-			noopCompletion, //
+			getEnumValuesCompletion,
 		],
 	],
 	[
 		'DT_ENUM_HAS_VALUE',
-		[noopCompletion, nonPhandelArrayPropertyCompletion, noopCompletion], //
+		[
+			noopCompletion,
+			nonPhandelArrayPropertyCompletion,
+			getEnumValuesCompletion,
+		],
 	],
 	['DT_STRING_TOKEN', [noopCompletion, stringPropertyCompletion]],
 	[

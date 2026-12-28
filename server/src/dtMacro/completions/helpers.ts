@@ -19,6 +19,32 @@ import { DTMacroInfo, ResolveMacroRequest, toCIdentifier } from '../helpers';
 import { dtMacroToNode } from '../../dtMacro/macro/dtMacroToNode';
 import { evalExp } from '../../helpers';
 
+export async function getEnumValuesCompletion(
+	{ document, context, position }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+) {
+	const node = await dtMacroToNode({
+		document,
+		macro: parentArgs[0],
+		context,
+		position,
+	});
+
+	const property = node?.properties.find(
+		(p) => toCIdentifier(p.name) === parentArgs.at(1)?.macro,
+	);
+	const enumValues =
+		property?.parent.nodeType?.zephyrBinding?.properties?.[property.name]
+			.enum;
+
+	return (
+		enumValues?.map((v) => ({
+			label: toCIdentifier(v.toString()),
+			kind: CompletionItemKind.Value,
+		})) ?? []
+	);
+}
+
 export async function getArrayIndexCountCompletion(
 	{ document, context, position }: ResolveMacroRequest,
 	parentArgs: DTMacroInfo[],
