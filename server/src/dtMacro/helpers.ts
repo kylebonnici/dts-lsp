@@ -426,17 +426,18 @@ export function genericBindingsBussesCompletion({
 export function genericBindingsClassesCompletion({
 	context,
 }: ResolveMacroRequest): CompletionItem[] {
-	return (
-		context.bindingLoader
-			?.getZephyrContextBinding()
-			?.flatMap((binding) => binding.class)
-			.filter((b): b is string => !!b)
-			.map(
-				(className) =>
-					({
-						label: toCIdentifier(className),
-						kind: CompletionItemKind.Value,
-					}) satisfies CompletionItem,
-			) ?? []
+	return Array.from(
+		new Set(
+			context.bindingLoader
+				?.getZephyrContextBinding()
+				?.flatMap((binding) => binding.class)
+				.filter((b): b is string => !!b) ?? [],
+		),
+	).map(
+		(className) =>
+			({
+				label: toCIdentifier(className),
+				kind: CompletionItemKind.Value,
+			}) satisfies CompletionItem,
 	);
 }
