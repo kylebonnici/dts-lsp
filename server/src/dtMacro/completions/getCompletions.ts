@@ -54,6 +54,7 @@ import {
 	getArrayIndexCountCompletion,
 	getCellNameCompletion,
 	getEnumValuesCompletion,
+	getLabelIndexCountCompletion,
 	getNameCompletion,
 	resolveIndex,
 } from './helpers';
@@ -83,7 +84,10 @@ const NODE_IDENTIFERERS_HELPERS: CompletionMeta[] = [
 	['DT_ROOT', dtRootCompletions],
 	['DT_PATH', [dtPathCompletions], true],
 	['DT_NODELABEL', [dtNodeLabelCompletions]],
-	['DT_NODELABEL_C_TOKEN_BY_IDX', [noopCompletion, noopCompletion]], //
+	[
+		'DT_NODELABEL_C_TOKEN_BY_IDX',
+		[noopCompletion, getLabelIndexCountCompletion],
+	],
 	['DT_NODELABEL_C_TOKEN', [noopCompletion]],
 	['DT_ALIAS', [dtAliasCompletions]],
 	['DT_HAS_ALIAS', [dtAliasCompletions]],

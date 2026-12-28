@@ -92,6 +92,27 @@ export async function getArrayIndexCountCompletion(
 	);
 }
 
+export async function getLabelIndexCountCompletion(
+	{ document, context, position }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+) {
+	const node = await dtMacroToNode({
+		document,
+		macro: parentArgs[0],
+		context,
+		position,
+	});
+
+	const length = node?.labels.length ?? 0;
+
+	return (
+		Array.from({ length }).map((_, i) => ({
+			label: i.toString(),
+			kind: CompletionItemKind.Value,
+		})) ?? []
+	);
+}
+
 export async function getNameCompletion(
 	{ document, context, position }: ResolveMacroRequest,
 	parentArgs: DTMacroInfo[],
