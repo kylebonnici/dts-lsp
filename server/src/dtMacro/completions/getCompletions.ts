@@ -163,25 +163,30 @@ const EXISTANCE_CHECKS: CompletionMeta[] = [
 	],
 	[
 		'DT_FOREACH_PHA_CELL_BY_IDX',
-		[noopCompletion, phaPropertyCompletion, noopCompletion, noopCompletion],
+		[
+			noopCompletion,
+			phaPropertyCompletion,
+			getArrayIndexCountCompletion,
+			noopCompletion,
+		],
 	],
 	[
 		'DT_FOREACH_PHA_CELL_BY_IDX_SEP',
 		[
 			noopCompletion,
 			phaPropertyCompletion,
-			noopCompletion,
+			getArrayIndexCountCompletion,
 			noopCompletion,
 			noopCompletion,
 		],
 	],
 	[
 		'DT_PHA_NUM_CELLS_BY_IDX',
-		[noopCompletion, phaPropertyCompletion, noopCompletion],
+		[noopCompletion, phaPropertyCompletion, getArrayIndexCountCompletion],
 	],
 	[
 		'DT_PHA_ELEM_NAME_BY_IDX',
-		[noopCompletion, phaPropertyCompletion, noopCompletion],
+		[noopCompletion, phaPropertyCompletion, getArrayIndexCountCompletion],
 	],
 	[
 		'DT_FOREACH_PHA_CELL_BY_NAME',
