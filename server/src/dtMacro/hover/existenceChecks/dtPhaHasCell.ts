@@ -28,7 +28,7 @@ export async function dtPhaHasCellHover(
 		? {
 				contents: {
 					kind: MarkupKind.Markdown,
-					value: enumIdx ? '1' : '0',
+					value: enumIdx !== -1 ? '1' : '0',
 				},
 			}
 		: undefined;

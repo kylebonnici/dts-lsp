@@ -19,7 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - .hpp
     - .hh
     - .hxx
-- Hover in C/C++ files for:
+- Code Completion, Hover, Go to Definition and Go to Declaration in C/C++ files for:
+    - **Node identifiers and helpers**
+        - DT_CHILD_BY_UNIT_ADDR_INT
     - **Existence checks**
         - DT_NODE_EXISTS
         - DT_NODE_HAS_STATUS
@@ -36,8 +38,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
         - DT_NODE_HAS_COMPAT_STATUS
         - DT_PHA_HAS_CELL_AT_IDX
         - DT_PHA_HAS_CELL
+        - DT_FOREACH_PHA_CELL_BY_IDX
+        - DT_FOREACH_PHA_CELL_BY_IDX_SEP
         - DT_PHA_NUM_CELLS_BY_IDX
         - DT_PHA_ELEM_NAME_BY_IDX
+        - DT_FOREACH_PHA_CELL_BY_NAME_SEP
         - DT_PHA_NUM_CELLS_BY_NAME
         - DT_PHA_ELEM_IDX_BY_NAME
 

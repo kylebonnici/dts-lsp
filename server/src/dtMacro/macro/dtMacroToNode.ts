@@ -22,7 +22,7 @@ import { findMacroDefinition, ResolveMacroRequest } from '../helpers';
 import { dtBus } from './bus/dtBus';
 import { dtChosen } from './chosen/dtChosen';
 import { dtAlias } from './node/dtAlias';
-import { dtChild } from './node/dtChild';
+import { dtChild, dtChildAddress } from './node/dtChild';
 import { dtCompatGetAnyStatusOkNode } from './node/dtCompatGetAnyStatusOk';
 import { dtGParent } from './node/dtGParent';
 import { dtInst } from './node/dtInst';
@@ -100,6 +100,7 @@ export async function dtMacroToNode({
 		//
 		dtAlias,
 		dtChild,
+		dtChildAddress,
 		dtCompatGetAnyStatusOkNode,
 		dtGParent,
 		dtInst,

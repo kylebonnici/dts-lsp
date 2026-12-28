@@ -444,7 +444,7 @@ export interface ZephyrBindingYml {
 	'child-binding'?: ZephyrBindingYml;
 	bus?: string[];
 	'on-bus'?: string;
-	class?: string | string[];
+	class?: string[];
 	examples?: string[];
 	properties?: {
 		[key: string]: ZephyrBindingsProperty;

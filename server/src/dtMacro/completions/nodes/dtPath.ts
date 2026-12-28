@@ -14,35 +14,16 @@
  * limitations under the License.
  */
 
-import {
-	CompletionItem,
-	CompletionItemKind,
-	InsertTextFormat,
-} from 'vscode-languageserver';
+import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
 import { dtPathRaw } from '../../../dtMacro/macro/raw/node/dtPath';
-import { ResolveMacroRequest, toCIdentifier } from '../../helpers';
+import { DTMacroInfo, ResolveMacroRequest, toCIdentifier } from '../../helpers';
 
-export async function dtPathCompletions({
-	macro,
-	context,
-}: ResolveMacroRequest): Promise<CompletionItem[]> {
-	if (macro.macro && macro.macro && 'DT_PATH'.startsWith(macro.macro)) {
-		return [
-			{
-				label: `DT_PATH(...)`,
-				insertText: `DT_PATH($1)`,
-				kind: CompletionItemKind.Function,
-				insertTextFormat: InsertTextFormat.Snippet,
-			},
-		];
-	}
-
-	if (macro.parent?.macro !== 'DT_PATH' || !macro.parent.args?.length) {
-		return [];
-	}
-
+export async function dtPathCompletions(
+	{ context }: ResolveMacroRequest,
+	parentArgs: DTMacroInfo[],
+): Promise<CompletionItem[]> {
 	const node = await dtPathRaw(
-		macro.parent.args.slice(0, -1).map((m) => m.macro),
+		parentArgs.slice(0, -1).map((m) => m.macro),
 		context,
 	);
 

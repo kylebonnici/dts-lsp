@@ -14,35 +14,15 @@
  * limitations under the License.
  */
 
-import {
-	CompletionItem,
-	CompletionItemKind,
-	InsertTextFormat,
-} from 'vscode-languageserver';
+import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
 import { NodePath } from '../../../ast/dtc/values/nodePath';
 import { ResolveMacroRequest, toCIdentifier } from '../../../dtMacro/helpers';
 import { Node } from '../../../context/node';
 import { LabelRef } from '../../../ast/dtc/labelRef';
 
 export async function dtAliasCompletions({
-	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {
-	if (macro.macro && 'DT_ALIAS'.startsWith(macro.macro)) {
-		return [
-			{
-				label: `DT_ALIAS(...)`,
-				insertText: `DT_ALIAS($1)`,
-				kind: CompletionItemKind.Function,
-				insertTextFormat: InsertTextFormat.Snippet,
-			},
-		];
-	}
-
-	if (macro.parent?.macro !== 'DT_ALIAS' || macro.argIndexInParent !== 0) {
-		return [];
-	}
-
 	const runtime = await context.getRuntime();
 
 	return (

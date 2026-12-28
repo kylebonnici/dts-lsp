@@ -14,36 +14,13 @@
  * limitations under the License.
  */
 
-import {
-	CompletionItem,
-	CompletionItemKind,
-	InsertTextFormat,
-} from 'vscode-languageserver';
+import { CompletionItem, CompletionItemKind } from 'vscode-languageserver';
 import { ResolveMacroRequest } from '../../helpers';
 
 export async function dtNodeLabelCompletions({
-	macro,
 	context,
 }: ResolveMacroRequest): Promise<CompletionItem[]> {
-	if (macro.macro && 'DT_NODELABEL'.startsWith(macro.macro)) {
-		return [
-			{
-				label: `DT_NODELABEL(...)`,
-				insertText: `DT_NODELABEL($1)`,
-				kind: CompletionItemKind.Function,
-				insertTextFormat: InsertTextFormat.Snippet,
-			},
-		];
-	}
-
 	const runtime = await context.getRuntime();
-
-	if (
-		macro.parent?.macro !== 'DT_NODELABEL' ||
-		macro.argIndexInParent !== 0
-	) {
-		return [];
-	}
 
 	return await Promise.all(
 		runtime.rootNode.allDescendantsLabels.map(

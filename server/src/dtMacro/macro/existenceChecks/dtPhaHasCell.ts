@@ -15,7 +15,7 @@
  */
 
 import { ResolveMacroRequest } from '../../helpers';
-import { dtPhaByIndexRaw } from '../raw/properties/dtPhaByIndex';
+import { dtPhaCellIndexIndexRaw } from '../raw/properties/dtPhaByIndex';
 import { Node } from '../../../context/node';
 
 export async function dtPhaHasCell(
@@ -36,5 +36,5 @@ export async function dtPhaHasCell(
 		position,
 	});
 
-	return dtPhaByIndexRaw(node, args[1].macro, 0, args[2].macro, context);
+	return dtPhaCellIndexIndexRaw(node, args[1].macro, 0, args[2].macro);
 }

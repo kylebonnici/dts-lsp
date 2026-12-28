@@ -16,7 +16,7 @@
 
 import { Node } from '../../../context/node';
 import { ResolveMacroRequest } from '../../helpers';
-import { dtChildRaw } from '../raw/node/dtChild';
+import { dtChildAddressRaw, dtChildRaw } from '../raw/node/dtChild';
 
 export async function dtChild(
 	{ document, macro, context, position }: ResolveMacroRequest,
@@ -34,4 +34,23 @@ export async function dtChild(
 	});
 
 	return dtChildRaw(node, macro.args[1].macro);
+}
+
+export async function dtChildAddress(
+	{ document, macro, context, position }: ResolveMacroRequest,
+	dtMacroToNode: (
+		resolveMacroRequest: ResolveMacroRequest,
+	) => Promise<Node | undefined>,
+) {
+	if (macro.macro !== 'DT_CHILD_BY_UNIT_ADDR_INT' || macro.args?.length !== 2)
+		return;
+
+	const node = await dtMacroToNode({
+		document,
+		macro: macro.args[0],
+		context,
+		position,
+	});
+
+	return dtChildAddressRaw(node, macro.args[1].macro);
 }

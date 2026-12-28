@@ -16,7 +16,11 @@
 
 import { spawn } from 'child_process';
 import { TextDocument } from 'vscode-languageserver-textdocument';
-import { Position } from 'vscode-languageserver-types';
+import {
+	CompletionItem,
+	CompletionItemKind,
+	Position,
+} from 'vscode-languageserver-types';
 import { fileURIToFsPath, isPathEqual } from '../helpers';
 import { ContextAware } from '../runtimeEvaluator';
 
@@ -375,4 +379,65 @@ async function findFromCompiledCommand(
 
 export function toCIdentifier(name: string) {
 	return name.toLowerCase().replace(/[@,-\.]/g, '_');
+}
+
+export function genericBindingsCompletion({
+	context,
+}: ResolveMacroRequest): CompletionItem[] {
+	return (
+		context.bindingLoader?.getBindings().map(
+			(binding) =>
+				({
+					label: toCIdentifier(binding),
+					kind: CompletionItemKind.Property,
+				}) satisfies CompletionItem,
+		) ?? []
+	);
+}
+
+export function genericStatusEnumCompletion(): CompletionItem[] {
+	return ['okay', 'disabled', 'reserved'].map(
+		(binding) =>
+			({
+				label: toCIdentifier(binding),
+				kind: CompletionItemKind.Property,
+			}) satisfies CompletionItem,
+	);
+}
+
+export function genericBindingsBussesCompletion({
+	context,
+}: ResolveMacroRequest): CompletionItem[] {
+	return (
+		context.bindingLoader
+			?.getZephyrContextBinding()
+			?.flatMap((binding) => binding.bus)
+			.filter((b): b is string => !!b)
+			.map(
+				(bus) =>
+					({
+						label: toCIdentifier(bus),
+						kind: CompletionItemKind.Value,
+					}) satisfies CompletionItem,
+			) ?? []
+	);
+}
+
+export function genericBindingsClassesCompletion({
+	context,
+}: ResolveMacroRequest): CompletionItem[] {
+	return Array.from(
+		new Set(
+			context.bindingLoader
+				?.getZephyrContextBinding()
+				?.flatMap((binding) => binding.class)
+				.filter((b): b is string => !!b) ?? [],
+		),
+	).map(
+		(className) =>
+			({
+				label: toCIdentifier(className),
+				kind: CompletionItemKind.Value,
+			}) satisfies CompletionItem,
+	);
 }

@@ -219,6 +219,13 @@ definitions:
               If this property is omitted from the DeviceTree node, its value is determined by the default value.
           specifier-space:
             type: string
+          dependency-mode:
+            type: string
+            enum:
+              - ignore
+              - child-ignore
+              - reverse
+              - normal
           deprecated:
              type: boolean
           min:
