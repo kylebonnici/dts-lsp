@@ -65,7 +65,7 @@ type CompletionFnType = (
 	parentArgs: DTMacroInfo[],
 ) => CompletionItem[] | Promise<CompletionItem[]>;
 
-type CompletionMeta = [string, CompletionFnType[] | CompletionFnType];
+type CompletionMeta = [string, CompletionFnType[] | CompletionFnType, boolean?];
 
 const BUS_HELPERS: CompletionMeta[] = [
 	['DT_BUS', [noopCompletion]],
@@ -79,7 +79,7 @@ const CHOSEN: CompletionMeta[] = [
 
 const NODE_IDENTIFERERS_HELPERS: CompletionMeta[] = [
 	['DT_ROOT', dtRootCompletions],
-	['DT_PATH', [dtPathCompletions]],
+	['DT_PATH', [dtPathCompletions], true],
 	['DT_NODELABEL', [dtNodeLabelCompletions]],
 	['DT_NODELABEL_C_TOKEN_BY_IDX', [noopCompletion, noopCompletion]], //
 	['DT_NODELABEL_C_TOKEN', [noopCompletion]],
@@ -498,7 +498,7 @@ async function dtMacroCompletions(
 
 	return (
 		await Promise.all(
-			MACROS.flatMap(async ([m, argCompletion]) => {
+			MACROS.flatMap(async ([m, argCompletion, isArgv]) => {
 				if (m.startsWith(macro.macro)) {
 					if (Array.isArray(argCompletion)) {
 						return [
@@ -507,7 +507,7 @@ async function dtMacroCompletions(
 								insertText: `${m}(${Array.from({
 									length: argCompletion.length,
 								})
-									.map((_, i) => `$${i}`)
+									.map((_, i) => `$${i + 1}`)
 									.join(', ')})`,
 								kind: CompletionItemKind.Function,
 								insertTextFormat: InsertTextFormat.Snippet,
@@ -527,12 +527,10 @@ async function dtMacroCompletions(
 					return [];
 				}
 
-				return (
-					(await argCompletion.at(macro.argIndexInParent)?.(
-						request,
-						macro.parent.args,
-					)) ?? []
-				);
+				let fn = argCompletion.at(macro.argIndexInParent);
+				fn ??= isArgv ? argCompletion.at(-1) : undefined;
+
+				return (await fn?.(request, macro.parent.args)) ?? [];
 			}),
 		)
 	).flat();
